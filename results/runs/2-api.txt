@@ -1,0 +1,19 @@
+Compiled from "FlatHash.java"
+public final class io.trino.operator.FlatHash implements io.trino.spi.BlocksHash {
+  public io.trino.operator.FlatHash(io.trino.operator.FlatHashStrategy, boolean, int, io.trino.operator.UpdateMemory);
+  public io.trino.operator.FlatHash(io.trino.operator.FlatHash);
+  public long getEstimatedSize();
+  public int size();
+  public int getCapacity();
+  public void startReleasingOutput();
+  public long hashPosition(int);
+  public void appendTo(int, io.trino.spi.block.BlockBuilder[]);
+  public int getIfPresent(io.trino.spi.block.Block[], int);
+  public int putIfAbsent(io.trino.spi.block.Block[], int);
+  void prefetchFirstBuckets(long[], int);
+  public int putIfAbsent(io.trino.spi.block.Block[], int, long);
+  public boolean ensureAvailableCapacity(int);
+  public static long sumExact(long...);
+  public io.trino.operator.FlatHash copy();
+  static {};
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="title description">
+<title id="title">Trino 484 lookup time with early bucket reads</title>
+<desc id="description">Median paired change in nanoseconds per row for random lookups of existing integer keys. Negative means faster. Each row uses 48 pairs.</desc>
+<rect width="920" height="420" rx="12" fill="#f7f9fc"/>
+<g font-family="system-ui, sans-serif" fill="#142d43">
+<text x="26" y="38" font-size="24" font-weight="600">Lookup time with early bucket reads</text>
+<text x="26" y="65" font-size="16" fill="#415871">Median paired change · 48 pairs per size · ARM64</text>
+<g font-size="16" font-weight="600">
+<text x="26" y="108">Groups</text>
+<text x="184" y="108" fill="#08675e">← Faster</text>
+<text x="640" y="108" text-anchor="middle">0%</text>
+<text x="800" y="108" text-anchor="end" fill="#983e12">Slower →</text>
+<text x="893" y="108" text-anchor="end">Wins</text>
+</g>
+<path d="M26,120H894" stroke="#c6d3e1"/>
+<path d="M640,126V403" stroke="#617386" stroke-width="1.5"/>
+<text x="26" y="151" font-size="17">100,000</text>
+<rect x="640.00" y="135" width="85.78" height="20" rx="3" fill="#bb531e"/>
+<text x="735.78" y="151" text-anchor="start" font-size="17" font-weight="600">+8.6%</text>
+<text x="893" y="151" text-anchor="end" font-size="17">1/48</text>
+<text x="26" y="191" font-size="17">200,000</text>
+<rect x="640.00" y="175" width="45.44" height="20" rx="3" fill="#bb531e"/>
+<text x="695.44" y="191" text-anchor="start" font-size="17" font-weight="600">+4.5%</text>
+<text x="893" y="191" text-anchor="end" font-size="17">10/48</text>
+<text x="26" y="231" font-size="17">400,000</text>
+<rect x="640.00" y="215" width="17.83" height="20" rx="3" fill="#bb531e"/>
+<text x="667.83" y="231" text-anchor="start" font-size="17" font-weight="600">+1.8%</text>
+<text x="893" y="231" text-anchor="end" font-size="17">17/48</text>
+<text x="26" y="271" font-size="17">800,000</text>
+<rect x="586.99" y="255" width="53.01" height="20" rx="3" fill="#087d70"/>
+<text x="576.99" y="271" text-anchor="end" font-size="17" font-weight="600">−5.3%</text>
+<text x="893" y="271" text-anchor="end" font-size="17">31/48</text>
+<text x="26" y="311" font-size="17">1,600,000</text>
+<rect x="376.38" y="295" width="263.62" height="20" rx="3" fill="#087d70"/>
+<text x="366.38" y="311" text-anchor="end" font-size="17" font-weight="600">−26.4%</text>
+<text x="893" y="311" text-anchor="end" font-size="17">42/48</text>
+<text x="26" y="351" font-size="17">3,200,000</text>
+<rect x="275.04" y="335" width="364.96" height="20" rx="3" fill="#087d70"/>
+<text x="265.04" y="351" text-anchor="end" font-size="17" font-weight="600">−36.5%</text>
+<text x="893" y="351" text-anchor="end" font-size="17">48/48</text>
+<text x="26" y="391" font-size="17">6,400,000</text>
+<rect x="249.01" y="375" width="390.99" height="20" rx="3" fill="#087d70"/>
+<text x="239.01" y="391" text-anchor="end" font-size="17" font-weight="600">−39.1%</text>
+<text x="893" y="391" text-anchor="end" font-size="17">48/48</text>
+</g>
+</svg>

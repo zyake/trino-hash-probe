@@ -1,0 +1,21 @@
+Starting 1 original
+Test 1 original Trino [['484']]
+original 1 round -1 ok
+original 1 round 9 ok
+original 1 round 19 ok
+Starting 2 patched
+Test 2 patched Trino [['484']]
+patched 2 round -1 ok
+patched 2 round 9 ok
+patched 2 round 19 ok
+Starting 3 patched
+Test 3 patched Trino [['484']]
+patched 3 round -1 ok
+patched 3 round 9 ok
+patched 3 round 19 ok
+Starting 4 original
+Test 4 original Trino [['484']]
+original 4 round -1 ok
+original 4 round 9 ok
+original 4 round 19 ok
+All four runs complete

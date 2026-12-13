@@ -1,0 +1,6 @@
+Checking trace
+many None OK
+Checking original
+All 6400000 ordered group rows match DuckDB SHA-256 c874d66ea65a56976e3e25ca6cea2544433cf7eb6a55fbfdc1cca25b03ceba2c
+Checking guarded
+All 6400000 ordered group rows match DuckDB SHA-256 c874d66ea65a56976e3e25ca6cea2544433cf7eb6a55fbfdc1cca25b03ceba2c

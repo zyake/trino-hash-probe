@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.jar
+*.class
+*.parquet
+/benchmark/build/
+/benchmark/guarded/
+/benchmark/patched/
+/benchmark/runs/
+/benchmark/*.csv
+/benchmark/*.log

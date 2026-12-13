@@ -1,0 +1,95 @@
+Large table 2 Trino [['484']]
+large 2 pair -6 ok
+large 2 pair -1 ok
+large 2 pair 5 ok
+large 2 pair 11 ok
+Trino version: 484
+Queued: 98.17us, Analysis: 1.96ms, Planning: 13.30ms, Execution: 985.58ms, Finishing: 0.00ns
+Fragment 1 [SINGLE]
+    CPU: 272.29us, Scheduled: 279.25us, Blocked 1.73s (Input: 865.37ms, Output: 0.00ns), Input: 10 rows (140B); per task: avg.: 10.00 std.dev.: 0.00, Output: 10 rows (140B)
+    Peak Memory: 232B, Tasks count: 1; per task: max: 232B
+    Output layout: [customer_id, sum]
+    Output partitioning: SINGLE []
+    TopN[count = 10, orderBy = [sum DESC NULLS LAST, customer_id ASC NULLS LAST]]
+    │   Layout: [customer_id:integer, sum:bigint]
+    │   Estimates: {rows: 10 (140B), cpu: ?, memory: ?, network: ?}
+    │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 10 rows (140B)
+    │   Input avg.: 10.00 rows, Input std.dev.: 0.00%
+    └─ LocalExchange[partitioning = SINGLE]
+       │   Layout: [customer_id:integer, sum:bigint]
+       │   Estimates: {rows: 10 (140B), cpu: 0, memory: 0B, network: 0B}
+       │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 866.00ms (23.30%), Output: 10 rows (140B)
+       │   Input avg.: 10.00 rows, Input std.dev.: 0.00%
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [customer_id:integer, sum:bigint]
+              CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 865.00ms (23.27%), Output: 10 rows (140B)
+              Input avg.: 10.00 rows, Input std.dev.: 0.00%
+
+Fragment 2 [HASH]
+    CPU: 785.73ms, Scheduled: 830.99ms, Blocked 1.99s (Input: 207.45ms, Output: 0.00ns), Input: 12612117 rows (168.39MB); per task: avg.: 12612117.00 std.dev.: 0.00, Output: 10 rows (140B)
+    Peak Memory: 232B, Tasks count: 1; per task: max: 232B
+    Output layout: [customer_id, sum]
+    Output partitioning: SINGLE []
+    TopNPartial[count = 10, orderBy = [sum DESC NULLS LAST, customer_id ASC NULLS LAST]]
+    │   Layout: [customer_id:integer, sum:bigint]
+    │   Estimates: {rows: 10 (140B), cpu: ?, memory: ?, network: ?}
+    │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 10 rows (140B)
+    │   Input avg.: 10.00 rows, Input std.dev.: 0.00%
+    └─ LocalExchange[partitioning = SINGLE]
+       │   Layout: [customer_id:integer, sum:bigint]
+       │   Estimates: {rows: 10 (140B), cpu: 0, memory: 0B, network: 0B}
+       │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 864.00ms (23.24%), Output: 10 rows (140B)
+       │   Input avg.: 10.00 rows, Input std.dev.: 0.00%
+       └─ TopNPartial[count = 10, orderBy = [sum DESC NULLS LAST, customer_id ASC NULLS LAST]]
+          │   Layout: [customer_id:integer, sum:bigint]
+          │   Estimates: {rows: 10 (140B), cpu: ?, memory: ?, network: ?}
+          │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 10 rows (140B)
+          │   Input avg.: 10.00 rows, Input std.dev.: 0.00%
+          └─ LocalExchange[partitioning = ROUND_ROBIN]
+             │   Layout: [customer_id:integer, sum:bigint]
+             │   Estimates: {rows: 32 (448B), cpu: 448, memory: 0B, network: 0B}
+             │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 864.00ms (23.24%), Output: 10 rows (140B)
+             │   Input avg.: 10.00 rows, Input std.dev.: 0.00%
+             └─ TopNPartial[count = 10, orderBy = [sum DESC NULLS LAST, customer_id ASC NULLS LAST]]
+                │   Layout: [customer_id:integer, sum:bigint]
+                │   Estimates: {rows: 32 (448B), cpu: ?, memory: ?, network: ?}
+                │   CPU: 24.00ms (2.42%), Scheduled: 24.00ms (2.26%), Blocked: 0.00ns (0.00%), Output: 10 rows (140B)
+                │   Input avg.: 3200000.00 rows, Input std.dev.: 0.00%
+                └─ Aggregate[type = FINAL, keys = [customer_id]]
+                   │   Layout: [customer_id:integer, sum:bigint]
+                   │   Estimates: {rows: 3200000 (42.72MB), cpu: 170.90M, memory: 42.72MB, network: 0B}
+                   │   CPU: 749.00ms (75.50%), Scheduled: 788.00ms (74.20%), Blocked: 0.00ns (0.00%), Output: 3200000 rows (42.72MB)
+                   │   Input avg.: 12612117.00 rows, Input std.dev.: 0.00%
+                   │   sum := sum(sum_0)
+                   └─ LocalExchange[partitioning = SINGLE]
+                      │   Layout: [customer_id:integer, sum_0:bigint]
+                      │   Estimates: {rows: 12800000 (170.90MB), cpu: 0, memory: 0B, network: 0B}
+                      │   CPU: 1.00ms (0.10%), Scheduled: 1.00ms (0.09%), Blocked: 51.00ms (1.37%), Output: 12612117 rows (168.39MB)
+                      │   Input avg.: 12612117.00 rows, Input std.dev.: 0.00%
+                      └─ RemoteSource[sourceFragmentIds = [3]]
+                             Layout: [customer_id:integer, sum_0:bigint]
+                             CPU: 11.00ms (1.11%), Scheduled: 17.00ms (1.60%), Blocked: 207.00ms (5.57%), Output: 12612117 rows (168.39MB)
+                             Input avg.: 12612117.00 rows, Input std.dev.: 0.00%
+
+Fragment 3 [SOURCE]
+    CPU: 208.02ms, Scheduled: 232.84ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 12800000 rows (122.07MB); per task: avg.: 12800000.00 std.dev.: 0.00, Output: 12612117 rows (168.39MB)
+    Peak Memory: 8.43MB, Tasks count: 1; per task: max: 8.43MB
+    Output layout: [customer_id, sum_0]
+    Output partitioning: HASH [customer_id]
+    Aggregate[type = PARTIAL, keys = [customer_id]]
+    │   Layout: [customer_id:integer, sum_0:bigint]
+    │   Estimates: {rows: 12800000 (170.90MB), cpu: ?, memory: ?, network: ?}
+    │   CPU: 135.00ms (13.61%), Scheduled: 139.00ms (13.09%), Blocked: 0.00ns (0.00%), Output: 12612117 rows (168.39MB)
+    │   Input avg.: 12800000.00 rows, Input std.dev.: 0.00%
+    │   sum_0 := sum(expr)
+    └─ ScanProject[table = lake:bench:many]
+           Layout: [expr:bigint, customer_id:integer]
+           Estimates: {rows: 12800000 (170.90MB), cpu: 122.07M, memory: 0B, network: 0B}/{rows: 12800000 (170.90MB), cpu: 170.90M, memory: 0B, network: 0B}
+           CPU: 72.00ms (7.26%), Scheduled: 93.00ms (8.76%), Blocked: 0.00ns (0.00%), Output: 12800000 rows (170.90MB)
+           Input avg.: 12800000.00 rows, Input std.dev.: 0.00%
+           expr := CAST(cents AS bigint)
+           customer_id := customer_id:int:REGULAR
+           cents := cents:int:REGULAR
+           Input: 12800000 rows (122.07MB), Filtered: 0.00%, Physical input: 97.71MB, Physical input time: 14.59ms, Splits: 1, Splits generation wait time: 0.61ms
+
+

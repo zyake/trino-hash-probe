@@ -1,0 +1,8 @@
+Checking trace
+dispersed None OK
+many None OK
+many task_concurrency=1 OK
+Checking original
+All 3200000 ordered group rows match DuckDB SHA-256 b4d1bae1d8844796286a33136310f37ae97a1d3fe8cca89b147b2194bd909f2b
+Checking guarded
+All 3200000 ordered group rows match DuckDB SHA-256 b4d1bae1d8844796286a33136310f37ae97a1d3fe8cca89b147b2194bd909f2b

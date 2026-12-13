@@ -1,0 +1,9 @@
+original
+OK 1,369,408 row-ID comparisons across 172 pages, 8 memory yields, 8 copies
+OK 25,600,000 row-ID comparisons, duplicates, both paths, growth through 2^21 to 2^22 slots
+patched
+OK 1,369,408 row-ID comparisons across 172 pages, 8 memory yields, 8 copies
+OK 25,600,000 row-ID comparisons, duplicates, both paths, growth through 2^21 to 2^22 slots
+guarded
+OK 1,369,408 row-ID comparisons across 172 pages, 8 memory yields, 8 copies
+OK 25,600,000 row-ID comparisons, duplicates, both paths, growth through 2^21 to 2^22 slots

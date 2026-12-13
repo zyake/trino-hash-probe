@@ -1,0 +1,57 @@
+--- a/core/trino-main/src/main/java/io/trino/operator/FlatGroupByHash.java
++++ b/core/trino-main/src/main/java/io/trino/operator/FlatGroupByHash.java
+@@ -366,6 +366,7 @@
+                 }
+ 
+                 hashGenerator.hashBlocksBatched(blocks, hashes, lastPosition, batchSize);
++                flatHash.prefetchFirstBuckets(hashes, batchSize);
+                 for (int i = 0; i < batchSize; i++) {
+                     flatHash.putIfAbsent(blocks, lastPosition + i, hashes[i]);
+                 }
+@@ -532,6 +533,7 @@
+                 }
+ 
+                 hashGenerator.hashBlocksBatched(blocks, hashes, lastPosition, batchSize);
++                flatHash.prefetchFirstBuckets(hashes, batchSize);
+                 for (int i = 0, position = lastPosition; i < batchSize; i++, position++) {
+                     groupIds[position] = flatHash.putIfAbsent(blocks, position, hashes[i]);
+                 }
+--- a/core/trino-main/src/main/java/io/trino/operator/FlatHash.java
++++ b/core/trino-main/src/main/java/io/trino/operator/FlatHash.java
+@@ -58,6 +58,8 @@
+     private static final int RECORDS_PER_GROUP = 1 << RECORDS_PER_GROUP_SHIFT;
+     private static final int RECORDS_PER_GROUP_MASK = RECORDS_PER_GROUP - 1;
+ 
++    // Experimental cutoff from the ARM64 lookup benchmark. Re-evaluate on other CPUs.
++    private static final int MIN_PREFETCH_CAPACITY = 1 << 21;
+     private static final int VECTOR_LENGTH = Long.BYTES;
+     private static final VarHandle LONG_HANDLE = MethodHandles.byteArrayViewVarHandle(long[].class, LITTLE_ENDIAN);
+ 
+@@ -254,6 +256,27 @@
+         return putIfAbsent(blocks, position, hash);
+     }
+ 
++    // Issue independent loads for the starting buckets before the dependent probe chains.
++    // Only touch metadata. Earlier inserts in the same batch can change the probe results.
++    void prefetchFirstBuckets(long[] hashes, int batchSize)
++    {
++        if (capacity < MIN_PREFETCH_CAPACITY) {
++            return;
++        }
++
++        int mismatch = 0;
++        for (int i = 0; i < batchSize; i++) {
++            int bucket = bucket((int) (hashes[i] >> 7));
++
++            // Occupied control bytes have the high bit set. Empty group ID slots contain -1.
++            int occupied = control[bucket] >>> 31;
++            int hasGroupId = (~groupIdsByHash[bucket]) >>> 31;
++            mismatch |= occupied ^ hasGroupId;
++        }
++        // Consume the loads outside the loop so the JIT cannot discard them as unused.
++        checkState(mismatch == 0, "inconsistent control byte and group ID");
++    }
++
+     public int putIfAbsent(Block[] blocks, int position, long hash)
+     {
+         int index = getIndex(blocks, position, hash);
