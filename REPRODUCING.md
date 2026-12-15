@@ -16,6 +16,16 @@ The checker works in a temporary directory. It applies both patches to the two u
 
 Use `python3 docs/instructions.py --check` to recalculate instruction and cache metrics, the Trino type controls, and the disjoint sample shares from [archived Graviton4 data](results/graviton/README.md). This is an offline calculation. The Docker replay below measures elapsed and container CPU time on the local host.
 
+## Compare Trino JIT settings
+
+`python3 check.py` rebuilds the [JIT summaries](results/jit/) and warm-up figure from the nine archived JVM runs. To repeat the [JIT experiment](JIT.md) with Docker on ARM64, use a quiet host with at least four CPUs, enough memory for a 3 GiB server and a separate client, and several GB of free disk space.
+
+```sh
+bash benchmark/jit/reproduce.sh
+```
+
+The script creates a new directory under `benchmark/build/` and prints its path. It uses the shared dataset generator, queries and stock Trino image from [config.sh](benchmark/config.sh). It runs the nine JVMs sequentially, removes its temporary containers and data volume, and leaves the measurements in the new directory. Run `python3 summarize.py` inside that directory to rebuild the three CSVs.
+
 ## Compare Trino, guarded Trino and DuckDB
 
 [The three-way comparison](THREE_WAY.md) uses two separate Trino builds and the DuckDB CLI. Use a quiet Docker host with at least four CPUs, enough memory for a 3 GiB container and a separate client, and several GB of free disk space. Run from the repository root.

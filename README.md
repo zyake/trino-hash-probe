@@ -6,6 +6,10 @@
 
 On two Graviton4 cores, Trino retired 5.54× as many instructions per input row as DuckDB for a 100k-group aggregation. The comparison report shows where the instructions went, how integer widening affected SUM, and why better cache locality closed only part of the gap.
 
+**[Does HotSpot need help with Trino's hash lookups?](JIT.md)**
+
+Trino's default JIT already inlined three of the four hash methods we tested. Forcing all four inline produced inconsistent results across three pairs of JVMs. In the last ten executions, grouped query medians differed by just **0.5 ms**.
+
 [Three-way timings](THREE_WAY.md) · [Trino patch report](REPORT.md) · [Guarded patch](patches/trino-484-guarded.patch) · [Reproduce the results](REPRODUCING.md)
 
 ## Trino vs DuckDB on identical Parquet files

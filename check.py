@@ -1,4 +1,4 @@
-"""Check both patches and reproduce the published summaries and plot offline."""
+"""Check both patches and reproduce the published summaries and charts offline."""
 
 import os
 from pathlib import Path
@@ -53,6 +53,18 @@ def run_check():
             raise ValueError("SQL latency chart differs from the published data")
         print("The three-way SQL chart matches the regenerated data.")
         subprocess.run([sys.executable, ROOT / "docs" / "instructions.py", "--check"], check=True)
+
+        jit = base / "jit"
+        shutil.copytree(RESULTS / "jit" / "runs", jit / "runs")
+        subprocess.run([sys.executable, ROOT / "benchmark" / "jit" / "summarize.py"],
+                       cwd=jit, stdout=subprocess.DEVNULL, check=True)
+        for name in ["summary.csv", "by-jvm.csv", "compilation.csv"]:
+            if (jit / name).read_bytes() != (RESULTS / "jit" / name).read_bytes():
+                raise ValueError(f"Regenerated JIT {name} differs from the published data")
+        jit_chart = subprocess.check_output([sys.executable, ROOT / "docs" / "jit_plot.py"])
+        if jit_chart != (ROOT / "docs" / "jit.svg").read_bytes():
+            raise ValueError("JIT warm-up chart differs from the archived timings")
+        print("JIT summaries and warm-up chart match all nine JVM runs.")
 
 
 if __name__ == "__main__":

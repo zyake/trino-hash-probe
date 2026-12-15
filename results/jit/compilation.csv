@@ -1,0 +1,10 @@
+mode,fork,cap,projection,aggr,groups,putIfAbsent,getIndex,matchInVector,valueIdentical
+default,1,4,4,4,4,hot,hot,hot,declined
+default,2,4,4,4,4,hot,hot,hot,declined
+default,3,4,4,4,4,hot,hot,hot,declined
+inline,1,4,4,4,4,forced,forced,forced,forced
+inline,2,4,4,4,4,forced,forced,forced,forced
+inline,3,4,4,4,4,forced,forced,forced,forced
+c1,1,1,1,1,1,declined,absent,absent,absent
+c1,2,1,1,1,1,declined,absent,absent,absent
+c1,3,1,1,1,1,declined,absent,absent,absent

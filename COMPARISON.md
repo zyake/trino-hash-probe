@@ -96,7 +96,11 @@ A separate four-CPU ARM64 experiment tested a [DuckDB-inspired patch](patches/tr
 
 At 6.4 million groups the patch saved 23.3 ms, closing **4.6%** of the original elapsed-time gap. At 100,000 groups the guarded build was **11.6% slower** despite the extra pass being skipped in the earlier capacity trace. The cause of that regression remains uncertain. The patch experiment did not collect hardware counters.
 
-## 5. What to test next
+## 5. Would more aggressive JIT compilation help?
+
+A [separate HotSpot experiment](JIT.md) used stock Trino 484 on local ARM64 Docker. With the compiler limited to C1, elapsed time after warm-up was **3.89×** the default for two sums and **2.52×** for 100,000 groups. Forcing four hash lookup methods inline changed the grouped median from 296.5 to 289 ms, with mixed results across JVMs. This experiment measured time only. It cannot establish how many of the extra instructions on Graviton4 came from missed inlining.
+
+## 6. What to test next
 
 1. **For SUM**, prototype direct INTEGER input to Trino's aggregate loop. Keep checked accumulation, null handling and mask semantics. Compare against both the original projection and the existing reader-widening control.
 2. **For GROUP BY**, isolate key comparison and group-ID retrieval. Hold the key type, row order and exchange volume constant while changing the lookup representation.

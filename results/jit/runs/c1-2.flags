@@ -1,0 +1,5 @@
+     intx CICompilerCount                          = 3                                         {product} {ergonomic}
+   double CompileThresholdScaling                  = 1.000000                                  {product} {default}
+     bool TieredCompilation                        = true                                   {pd product} {default}
+     intx TieredStopAtLevel                        = 1                                         {product} {command line}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}

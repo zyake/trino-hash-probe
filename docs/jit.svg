@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="400" viewBox="0 0 936 400" role="img" aria-labelledby="title desc">
+<title id="title">Trino 484 query latency from first execution through warm-up</title>
+<desc id="desc">Median server elapsed time at each execution across three JVMs. The measured window starts at execution 17. Default and forced inlining converge well below C1 only. The two panels use different vertical scales.</desc>
+<rect width="936" height="400" fill="#f8fafc" rx="12"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#142e42">
+<text x="22" y="34" font-size="23" font-weight="bold">Query latency as HotSpot warms up</text>
+<text x="22" y="62">Median elapsed time (ms) across three JVMs per setting · Local ARM64 · Four-CPU quota</text>
+<path d="M503 27h29" stroke="#a94c13" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="538" y="32">C1 only</text>
+<path d="M636 27h29" stroke="#21568a" stroke-width="3" stroke-dasharray="none"/>
+<text x="671" y="32">Default</text>
+<path d="M769 27h29" stroke="#00866d" stroke-width="3" stroke-dasharray="4 3"/>
+<text x="804" y="32">Force inline</text>
+<text x="66" y="100" font-size="20" font-weight="bold">Two SUMs</text>
+<rect x="66" y="144" width="165.63" height="186" fill="#e3eaf1"/>
+<text x="104" y="130">Warm-up</text>
+<text x="288" y="130">Measured</text>
+<path d="M66 144.0h374" stroke="#c4d1db"/>
+<text x="57" y="149.0" text-anchor="end">600</text>
+<path d="M66 190.5h374" stroke="#c4d1db"/>
+<text x="57" y="195.5" text-anchor="end">450</text>
+<path d="M66 237.0h374" stroke="#c4d1db"/>
+<text x="57" y="242.0" text-anchor="end">300</text>
+<path d="M66 283.5h374" stroke="#c4d1db"/>
+<text x="57" y="288.5" text-anchor="end">150</text>
+<path d="M66 330.0h374" stroke="#c4d1db"/>
+<text x="57" y="335.0" text-anchor="end">0</text>
+<text x="66.00" y="354" text-anchor="middle">1</text>
+<text x="140.80" y="354" text-anchor="middle">8</text>
+<text x="226.29" y="354" text-anchor="middle">16</text>
+<text x="311.77" y="354" text-anchor="middle">24</text>
+<text x="375.89" y="354" text-anchor="middle">30</text>
+<text x="440.00" y="354" text-anchor="middle">36</text>
+<polyline points="66.00,188.33 76.69,188.33 87.37,183.99 98.06,191.43 108.74,192.05 119.43,202.90 130.11,200.11 140.80,206.93 151.49,184.92 162.17,196.08 172.86,212.20 183.54,202.90 194.23,209.72 204.91,210.03 215.60,188.95 226.29,211.27 236.97,199.80 247.66,206.31 258.34,189.26 269.03,218.71 279.71,207.86 290.40,200.11 301.09,207.55 311.77,209.10 322.46,203.21 333.14,207.86 343.83,206.31 354.51,207.86 365.20,209.41 375.89,209.41 386.57,209.41 397.26,206.93 407.94,203.83 418.63,213.13 429.31,207.55 440.00,208.17" fill="none" stroke="#a94c13" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="8 4"/>
+<polyline points="66.00,156.71 76.69,272.03 87.37,268.62 98.06,273.27 108.74,268.62 119.43,271.10 130.11,273.27 140.80,280.09 151.49,291.25 162.17,290.63 172.86,276.06 183.54,289.08 194.23,294.35 204.91,289.70 215.60,295.90 226.29,282.57 236.97,295.28 247.66,291.56 258.34,294.04 269.03,298.69 279.71,296.21 290.40,285.67 301.09,293.73 311.77,298.69 322.46,296.21 333.14,299.62 343.83,299.31 354.51,299.93 365.20,295.28 375.89,302.41 386.57,296.83 397.26,296.83 407.94,298.38 418.63,283.81 429.31,295.59 440.00,297.14" fill="none" stroke="#21568a" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="66.00,156.40 76.69,276.37 87.37,274.82 98.06,273.58 108.74,276.99 119.43,286.91 130.11,280.71 140.80,274.82 151.49,289.39 162.17,284.12 172.86,279.78 183.54,272.96 194.23,291.87 204.91,281.02 215.60,272.34 226.29,288.46 236.97,280.09 247.66,292.80 258.34,285.98 269.03,281.02 279.71,292.49 290.40,292.49 301.09,297.76 311.77,296.21 322.46,300.24 333.14,297.45 343.83,280.09 354.51,296.83 365.20,295.59 375.89,299.31 386.57,296.21 397.26,298.38 407.94,299.93 418.63,290.94 429.31,294.66 440.00,283.19" fill="none" stroke="#00866d" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="530" y="100" font-size="20" font-weight="bold">100k groups + top 10</text>
+<rect x="530" y="144" width="165.63" height="186" fill="#e3eaf1"/>
+<text x="568" y="130">Warm-up</text>
+<text x="752" y="130">Measured</text>
+<path d="M530 144.0h374" stroke="#c4d1db"/>
+<text x="521" y="149.0" text-anchor="end">1600</text>
+<path d="M530 190.5h374" stroke="#c4d1db"/>
+<text x="521" y="195.5" text-anchor="end">1200</text>
+<path d="M530 237.0h374" stroke="#c4d1db"/>
+<text x="521" y="242.0" text-anchor="end">800</text>
+<path d="M530 283.5h374" stroke="#c4d1db"/>
+<text x="521" y="288.5" text-anchor="end">400</text>
+<path d="M530 330.0h374" stroke="#c4d1db"/>
+<text x="521" y="335.0" text-anchor="end">0</text>
+<text x="530.00" y="354" text-anchor="middle">1</text>
+<text x="604.80" y="354" text-anchor="middle">8</text>
+<text x="690.29" y="354" text-anchor="middle">16</text>
+<text x="775.77" y="354" text-anchor="middle">24</text>
+<text x="839.89" y="354" text-anchor="middle">30</text>
+<text x="904.00" y="354" text-anchor="middle">36</text>
+<polyline points="530.00,211.54 540.69,222.47 551.37,237.00 562.06,237.81 572.74,213.29 583.43,239.56 594.11,238.16 604.80,241.65 615.49,238.40 626.17,236.19 636.86,237.93 647.54,234.44 658.23,239.32 668.91,243.39 679.60,236.19 690.29,242.81 700.97,238.05 711.66,243.97 722.34,244.56 733.03,230.84 743.71,241.30 754.40,244.56 765.09,243.63 775.77,245.60 786.46,238.05 797.14,245.37 807.83,245.95 818.51,240.95 829.20,240.72 839.89,233.51 850.57,241.88 861.26,247.23 871.94,244.32 882.63,247.93 893.31,239.91 904.00,241.77" fill="none" stroke="#a94c13" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="8 4"/>
+<polyline points="530.00,147.84 540.69,269.55 551.37,271.99 562.06,290.48 572.74,273.39 583.43,269.78 594.11,285.59 604.80,291.29 615.49,286.99 626.17,288.62 636.86,287.22 647.54,284.78 658.23,294.31 668.91,295.82 679.60,293.96 690.29,295.59 700.97,296.52 711.66,291.99 722.34,287.80 733.03,295.94 743.71,302.56 754.40,296.99 765.09,293.96 775.77,285.13 786.46,295.94 797.14,295.36 807.83,296.99 818.51,294.31 829.20,298.38 839.89,298.38 850.57,296.87 861.26,296.06 871.94,296.99 882.63,298.38 893.31,296.64 904.00,297.91" fill="none" stroke="#21568a" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="530.00,144.70 540.69,271.76 551.37,284.89 562.06,276.29 572.74,290.59 583.43,286.17 594.11,283.62 604.80,284.43 615.49,286.99 626.17,284.20 636.86,292.80 647.54,287.80 658.23,292.68 668.91,292.68 679.60,293.73 690.29,284.89 700.97,294.78 711.66,292.45 722.34,298.38 733.03,287.10 743.71,292.45 754.40,303.38 765.09,288.15 775.77,296.17 786.46,297.33 797.14,296.40 807.83,296.64 818.51,294.43 829.20,292.34 839.89,297.22 850.57,298.50 861.26,296.99 871.94,297.91 882.63,300.71 893.31,289.54 904.00,294.66" fill="none" stroke="#00866d" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="468" y="385" text-anchor="middle">Execution number for each query</text></g></svg>

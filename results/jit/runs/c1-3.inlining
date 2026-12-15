@@ -1,0 +1,5 @@
+CompileCommand: PrintInlining io/trino/operator/FlatGroupByHash$GetNonDictionaryGroupIdsWork.process bool PrintInlining = true
+                              @ 75   io.trino.operator.FlatHash::ensureAvailableCapacity (60 bytes)   failed to inline: callee is too large
+                              @ 143   io.trino.operator.FlatHash::putIfAbsent (78 bytes)   failed to inline: callee is too large
+                              @ 75   io.trino.operator.FlatHash::ensureAvailableCapacity (60 bytes)   failed to inline: callee is too large
+                              @ 143   io.trino.operator.FlatHash::putIfAbsent (78 bytes)   failed to inline: callee is too large

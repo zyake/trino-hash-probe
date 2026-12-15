@@ -1,0 +1,97 @@
+CompileCommand: PrintInlining io/trino/operator/FlatGroupByHash$GetNonDictionaryGroupIdsWork.process bool PrintInlining = true
+CompileCommand: inline io/trino/operator/FlatHash.putIfAbsent bool inline = true
+CompileCommand: inline io/trino/operator/FlatHash.getIndex bool inline = true
+CompileCommand: inline io/trino/operator/FlatHash.matchInVector bool inline = true
+CompileCommand: inline io/trino/operator/FlatHash.valueIdentical bool inline = true
+                              @ 75   io.trino.operator.FlatHash::ensureAvailableCapacity (60 bytes)   failed to inline: callee is too large
+                              @ 143   io.trino.operator.FlatHash::putIfAbsent (78 bytes)   force inline by CompileCommand
+                                @ 4   io.trino.operator.FlatHash::getIndex (126 bytes)   force inline by CompileCommand
+                                  @ 1   io.trino.operator.FlatHash::isReleasingOutput (13 bytes)   inline
+                                  @ 36   io.trino.operator.FlatHash::bucket (7 bytes)   inline
+                                  @ 46   io.trino.operator.FlatHash::repeat (11 bytes)   inline
+                                  @ 75   io.trino.operator.FlatHash::matchInVector (70 bytes)   force inline by CompileCommand
+                                    @ 4   io.trino.operator.FlatHash::match (23 bytes)   failed to inline: callee uses too much stack
+                                    @ 27   io.trino.operator.FlatHash::bucket (7 bytes)   inline
+                                    @ 47   io.trino.operator.FlatHash::valueIdentical (124 bytes)   force inline by CompileCommand
+                                      @ 17   io.trino.operator.FlatHash::getFixedSizeRecords (10 bytes)   inline
+                                        @ 5   io.trino.operator.FlatHash::recordGroupIndexForGroupId (5 bytes)   inline
+                                      @ 24   io.trino.operator.FlatHash::getFixedRecordOffset (11 bytes)   inline
+                                      @ 118   io.trino.operator.FlatHashStrategy::valueIdentical (0 bytes)   failed to inline: no static binding
+                                  @ 93   io.trino.operator.FlatHash::findEmptyInVector (34 bytes)   failed to inline: callee is too large
+                                  @ 115   io.trino.operator.FlatHash::bucket (7 bytes)   inline
+                                @ 54   io.trino.operator.FlatHash::addNewGroup (228 bytes)   failed to inline: callee is too large
+                                @ 72   io.trino.operator.FlatHash::rehash (234 bytes)   failed to inline: callee is too large
+                              @ 75   io.trino.operator.FlatHash::ensureAvailableCapacity (60 bytes)   failed to inline: callee is too large
+                              @ 143   io.trino.operator.FlatHash::putIfAbsent (78 bytes)   force inline by CompileCommand
+                                @ 4   io.trino.operator.FlatHash::getIndex (126 bytes)   force inline by CompileCommand
+                                  @ 1   io.trino.operator.FlatHash::isReleasingOutput (13 bytes)   inline
+                                  @ 36   io.trino.operator.FlatHash::bucket (7 bytes)   inline
+                                  @ 46   io.trino.operator.FlatHash::repeat (11 bytes)   inline
+                                  @ 75   io.trino.operator.FlatHash::matchInVector (70 bytes)   force inline by CompileCommand
+                                    @ 4   io.trino.operator.FlatHash::match (23 bytes)   failed to inline: callee uses too much stack
+                                    @ 27   io.trino.operator.FlatHash::bucket (7 bytes)   inline
+                                    @ 47   io.trino.operator.FlatHash::valueIdentical (124 bytes)   force inline by CompileCommand
+                                      @ 17   io.trino.operator.FlatHash::getFixedSizeRecords (10 bytes)   inline
+                                        @ 5   io.trino.operator.FlatHash::recordGroupIndexForGroupId (5 bytes)   inline
+                                      @ 24   io.trino.operator.FlatHash::getFixedRecordOffset (11 bytes)   inline
+                                      @ 118   io.trino.operator.FlatHashStrategy::valueIdentical (0 bytes)   failed to inline: no static binding
+                                  @ 93   io.trino.operator.FlatHash::findEmptyInVector (34 bytes)   failed to inline: callee is too large
+                                  @ 115   io.trino.operator.FlatHash::bucket (7 bytes)   inline
+                                @ 54   io.trino.operator.FlatHash::addNewGroup (228 bytes)   failed to inline: callee is too large
+                                @ 72   io.trino.operator.FlatHash::rehash (234 bytes)   failed to inline: callee is too large
+                              @ 75   io.trino.operator.FlatHash::ensureAvailableCapacity (60 bytes)   inline (hot)
+                                @ 1   io.trino.operator.FlatHash::isReleasingOutput (13 bytes)   failed to inline: low call site frequency
+                                @ 54   io.trino.operator.FlatHash::tryRehash (37 bytes)   failed to inline: too big
+                              @ 143   io.trino.operator.FlatHash::putIfAbsent (78 bytes)   force inline by CompileCommand
+                                @ 4   io.trino.operator.FlatHash::getIndex (126 bytes)   force inline by CompileCommand
+                                  @ 1   io.trino.operator.FlatHash::isReleasingOutput (13 bytes)   inline (hot)
+                                  @ 36   io.trino.operator.FlatHash::bucket (7 bytes)   inline (hot)
+                                  @ 46   io.trino.operator.FlatHash::repeat (11 bytes)   inline (hot)
+                                  @ 75   io.trino.operator.FlatHash::matchInVector (70 bytes)   force inline by CompileCommand   force inline by CompileCommand
+                                    @ 4   io.trino.operator.FlatHash::match (23 bytes)   inline (hot)   inline (hot)
+                                    @ 27   io.trino.operator.FlatHash::bucket (7 bytes)   inline (hot)   inline (hot)
+                                    @ 47   io.trino.operator.FlatHash::valueIdentical (124 bytes)   force inline by CompileCommand   force inline by CompileCommand
+                                      @ 17   io.trino.operator.FlatHash::getFixedSizeRecords (10 bytes)   inline (hot)   inline (hot)
+                                        @ 5   io.trino.operator.FlatHash::recordGroupIndexForGroupId (5 bytes)   inline (hot)   inline (hot)
+                                      @ 24   io.trino.operator.FlatHash::getFixedRecordOffset (11 bytes)   inline (hot)   inline (hot)
+                                      @ 118   io.trino.$gen.FlatHashStrategy/0x0000060003ba8000::valueIdentical (41 bytes)   inline (hot)   callee changed to  io.trino.operator.FlatHash::valueIdentical (124 bytes)    \-> TypeProfile (11635/11635 counts) = io/trino/$gen/FlatHashStrategy+0x0000060003ba8000   inline (hot)   callee changed to  io.trino.operator.FlatHash::valueIdentical (124 bytes)    \-> TypeProfile (11635/11635 counts) = io/trino/$gen/FlatHashStrategy+0x0000060003ba8000
+                                            @ 24   io.trino.$gen.FlatHashStrategyChunk$0/0x0000060003ba6400::valueIdentical (31 bytes)   inline (hot)   inline (hot)
+                                              @ 18   io.trino.$gen.FlatHashStrategyChunk$0/0x0000060003ba6400::valueIdenticalType0 (52 bytes)   inline (hot)   inline (hot)
+                                                @ 17   io.trino.spi.block.IntArrayBlock::isNull (38 bytes)   inline (hot)   callee changed to  io.trino.$gen.FlatHashStrategyChunk$0/0x0000060003ba6400::valueIdenticalType0 (52 bytes)    \-> TypeProfile (5533/5533 counts) = io/trino/spi/block/IntArrayBlock   inline (hot)   callee changed to  io.trino.$gen.FlatHashStrategyChunk$0/0x0000060003ba6400::valueIdenticalType0 (52 bytes)    \-> TypeProfile (5533/5533 counts) = io/trino/spi/block/IntArrayBlock
+                                  @ 93   io.trino.operator.FlatHash::findEmptyInVector (34 bytes)   inline (hot)
+                                    @ 2   io.trino.operator.FlatHash::match (23 bytes)   inline (hot)
+                                    @ 30   io.trino.operator.FlatHash::bucket (7 bytes)   inline (hot)
+                                  @ 115   io.trino.operator.FlatHash::bucket (7 bytes)   inline (hot)
+                                @ 54   io.trino.operator.FlatHash::addNewGroup (228 bytes)   inline (hot)
+                                  @ 14   io.trino.operator.FlatHash::setControl (26 bytes)   inline (hot)
+                                  @ 40   io.trino.operator.FlatHash::recordGroupIndexForGroupId (5 bytes)   inline (hot)
+                                  @ 48   io.trino.operator.FlatHash::getFixedRecordOffset (11 bytes)   inline (hot)
+                                  @ 220   io.trino.$gen.FlatHashStrategy/0x0000060003ba8000::writeFlat (17 bytes)   inline (hot)   callee changed to  io.trino.operator.FlatHash::addNewGroup (228 bytes)    \-> TypeProfile (13100/13100 counts) = io/trino/$gen/FlatHashStrategy+0x0000060003ba8000
+                              @ 75   io.trino.operator.FlatHash::ensureAvailableCapacity (60 bytes)   inline (hot)
+                                @ 1   io.trino.operator.FlatHash::isReleasingOutput (13 bytes)   failed to inline: low call site frequency
+                                @ 54   io.trino.operator.FlatHash::tryRehash (37 bytes)   failed to inline: too big
+                              @ 143   io.trino.operator.FlatHash::putIfAbsent (78 bytes)   force inline by CompileCommand
+                                @ 4   io.trino.operator.FlatHash::getIndex (126 bytes)   force inline by CompileCommand
+                                  @ 1   io.trino.operator.FlatHash::isReleasingOutput (13 bytes)   inline (hot)
+                                  @ 36   io.trino.operator.FlatHash::bucket (7 bytes)   inline (hot)
+                                  @ 46   io.trino.operator.FlatHash::repeat (11 bytes)   inline (hot)
+                                  @ 75   io.trino.operator.FlatHash::matchInVector (70 bytes)   force inline by CompileCommand   force inline by CompileCommand
+                                    @ 4   io.trino.operator.FlatHash::match (23 bytes)   inline (hot)   inline (hot)
+                                    @ 27   io.trino.operator.FlatHash::bucket (7 bytes)   inline (hot)   inline (hot)
+                                    @ 47   io.trino.operator.FlatHash::valueIdentical (124 bytes)   force inline by CompileCommand   force inline by CompileCommand
+                                      @ 17   io.trino.operator.FlatHash::getFixedSizeRecords (10 bytes)   inline (hot)   inline (hot)
+                                        @ 5   io.trino.operator.FlatHash::recordGroupIndexForGroupId (5 bytes)   inline (hot)   inline (hot)
+                                      @ 24   io.trino.operator.FlatHash::getFixedRecordOffset (11 bytes)   inline (hot)   inline (hot)
+                                      @ 118   io.trino.$gen.FlatHashStrategy/0x0000060003ba8000::valueIdentical (41 bytes)   inline (hot)   callee changed to  io.trino.operator.FlatHash::valueIdentical (124 bytes)    \-> TypeProfile (22956/22956 counts) = io/trino/$gen/FlatHashStrategy+0x0000060003ba8000   inline (hot)   callee changed to  io.trino.operator.FlatHash::valueIdentical (124 bytes)    \-> TypeProfile (22956/22956 counts) = io/trino/$gen/FlatHashStrategy+0x0000060003ba8000
+                                            @ 24   io.trino.$gen.FlatHashStrategyChunk$0/0x0000060003ba6400::valueIdentical (31 bytes)   inline (hot)   inline (hot)
+                                              @ 18   io.trino.$gen.FlatHashStrategyChunk$0/0x0000060003ba6400::valueIdenticalType0 (52 bytes)   inline (hot)   inline (hot)
+                                                @ 17   io.trino.spi.block.IntArrayBlock::isNull (38 bytes)   inline (hot)   callee changed to  io.trino.$gen.FlatHashStrategyChunk$0/0x0000060003ba6400::valueIdenticalType0 (52 bytes)    \-> TypeProfile (5533/5533 counts) = io/trino/spi/block/IntArrayBlock   inline (hot)   callee changed to  io.trino.$gen.FlatHashStrategyChunk$0/0x0000060003ba6400::valueIdenticalType0 (52 bytes)    \-> TypeProfile (5533/5533 counts) = io/trino/spi/block/IntArrayBlock
+                                  @ 93   io.trino.operator.FlatHash::findEmptyInVector (34 bytes)   inline (hot)
+                                    @ 2   io.trino.operator.FlatHash::match (23 bytes)   inline (hot)
+                                    @ 30   io.trino.operator.FlatHash::bucket (7 bytes)   inline (hot)
+                                  @ 115   io.trino.operator.FlatHash::bucket (7 bytes)   inline (hot)
+                                @ 54   io.trino.operator.FlatHash::addNewGroup (228 bytes)   inline (hot)
+                                  @ 14   io.trino.operator.FlatHash::setControl (26 bytes)   inline (hot)
+                                  @ 40   io.trino.operator.FlatHash::recordGroupIndexForGroupId (5 bytes)   inline (hot)
+                                  @ 48   io.trino.operator.FlatHash::getFixedRecordOffset (11 bytes)   inline (hot)
+                                  @ 220   io.trino.$gen.FlatHashStrategy/0x0000060003ba8000::writeFlat (17 bytes)   inline (hot)   callee changed to  io.trino.operator.FlatHash::addNewGroup (228 bytes)    \-> TypeProfile (13100/13100 counts) = io/trino/$gen/FlatHashStrategy+0x0000060003ba8000
