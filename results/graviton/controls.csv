@@ -1,0 +1,5 @@
+query,instructions_per_row,latency_ms,bytes_read,exchange_bytes,fewer_instructions_pairs
+sum,212.8994,181.7335,95162688,1120,
+sum_decode,76.4154,113.5335,95162688,1120,20
+group,531.1713,486.1405,95162688,19189533,
+group_decode,478.433,457.8865,95162688,19189533,16

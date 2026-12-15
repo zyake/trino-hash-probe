@@ -1,0 +1,44 @@
+Trino version: 484
+Queued: 2.80ms, Analysis: 2.54ms, Planning: 8.80ms, Execution: 212.90ms, Finishing: 0.00ns
+Fragment 1 [SINGLE]
+    CPU: 1.24ms, Scheduled: 1.31ms, Blocked 72.69ms (Input: 54.08ms, Output: 0.00ns), Input: 16 rows (288B); per task: avg.: 16.00 std.dev.: 0.00, Output: 1 row (18B)
+    Peak Memory: 184B, Tasks count: 1; per task: max: 184B
+    Output layout: [sum, sum_0]
+    Output partitioning: SINGLE []
+    Aggregate[type = FINAL]
+    │   Layout: [sum:bigint, sum_0:bigint]
+    │   Estimates: {rows: 1 (18B), cpu: 202.50M, memory: 18B, network: 0B}
+    │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 1 row (18B)
+    │   Input avg.: 16.00 rows, Input std.dev.: 0.00%
+    │   sum := sum(sum_1)
+    │   sum_0 := sum(sum_2)
+    └─ LocalExchange[partitioning = SINGLE]
+       │   Layout: [sum_1:bigint, sum_2:bigint]
+       │   Estimates: {rows: 11796480 (202.50MB), cpu: 0, memory: 0B, network: 0B}
+       │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 19.00ms (26.03%), Output: 16 rows (288B)
+       │   Input avg.: 8.00 rows, Input std.dev.: 37.50%
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [sum_1:bigint, sum_2:bigint]
+              CPU: 0.00ns (0.00%), Scheduled: 1.00ms (0.40%), Blocked: 54.00ms (73.97%), Output: 16 rows (288B)
+              Input avg.: 8.00 rows, Input std.dev.: 37.50%
+
+Fragment 2 [SOURCE]
+    CPU: 62.33ms, Scheduled: 252.28ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 11796480 rows (202.50MB); per task: avg.: 11796480.00 std.dev.: 0.00, Output: 16 rows (288B)
+    Peak Memory: 18.00MB, Tasks count: 1; per task: max: 18.00MB
+    Output layout: [sum_1, sum_2]
+    Output partitioning: SINGLE []
+    Aggregate[type = PARTIAL]
+    │   Layout: [sum_1:bigint, sum_2:bigint]
+    │   Estimates: {rows: 11796480 (202.50MB), cpu: ?, memory: ?, network: ?}
+    │   CPU: 14.00ms (22.58%), Scheduled: 49.00ms (19.44%), Blocked: 0.00ns (0.00%), Output: 16 rows (288B)
+    │   Input avg.: 737280.00 rows, Input std.dev.: 0.00%
+    │   sum_1 := sum(customer_id)
+    │   sum_2 := sum(cents)
+    └─ TableScan[table = lake:bench:eager]
+           Layout: [customer_id:bigint, cents:bigint]
+           Estimates: {rows: 11796480 (202.50MB), cpu: 202.50M, memory: 0B, network: 0B}
+           CPU: 48.00ms (77.42%), Scheduled: 202.00ms (80.16%), Blocked: 0.00ns (0.00%), Output: 11796480 rows (202.50MB)
+           Input avg.: 737280.00 rows, Input std.dev.: 0.00%
+           cents := cents:bigint:REGULAR
+           customer_id := customer_id:bigint:REGULAR
+           Input: 11796480 rows (202.50MB), Physical input: 90.75MB, Physical input time: 19.87ms, Splits: 16, Splits generation wait time: 0.01ms

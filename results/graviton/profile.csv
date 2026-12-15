@@ -1,0 +1,17 @@
+query,stage,pass_1,pass_2,samples,total,percent
+sum,projection,9227,7928,17155,23775,72.156
+sum,other,1640,730,2370,23775,9.968
+sum,jit,1291,950,2241,23775,9.426
+sum,sum_loop,873,718,1591,23775,6.692
+sum,reader,222,196,418,23775,1.758
+group,other_match,2691,2236,4927,25715,19.16
+group,key_compare,2399,2054,4453,25715,17.317
+group,projection,1882,1626,3508,25715,13.642
+group,group_output,1496,1289,2785,25715,10.83
+group,other,1408,1193,2601,25715,10.115
+group,sum_loop,1135,960,2095,25715,8.147
+group,jit,1325,767,2092,25715,8.135
+group,other_group_id,747,636,1383,25715,5.378
+group,other_probe,664,568,1232,25715,4.791
+group,new_group,239,220,459,25715,1.785
+group,reader,96,84,180,25715,0.7

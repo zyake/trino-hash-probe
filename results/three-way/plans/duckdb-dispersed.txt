@@ -1,0 +1,22 @@
+╭─ Top N ────────────────────╮
+│ Top: 10                    │
+│ Order By: revenue DESC,    │
+│           customer_id ASC  │
+│ ~10 rows                   │
+╰──────────────┬─────────────╯
+╭─ Hash Group By ────────────╮
+│ Groups: #0                 │
+│ Aggregates: sum(#1)        │
+│ ~11,796,480 rows           │
+╰──────────────┬─────────────╯
+╭─ Projection ─┴─────────────╮
+│ Projections: customer_id,  │
+│              cents         │
+│ ~11,796,480 rows           │
+╰──────────────┬─────────────╯
+╭─ Read Parquet ─────────────╮
+│ Function: READ_PARQUET     │
+│ Projections: customer_id,  │
+│              cents         │
+│ ~11,796,480 rows           │
+╰────────────────────────────╯

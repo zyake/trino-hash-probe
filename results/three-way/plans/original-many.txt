@@ -1,0 +1,58 @@
+Trino version: 484
+Fragment 0 [SINGLE]
+    Output layout: [customer_id, sum]
+    Output partitioning: SINGLE []
+    Output[columnNames = [customer_id, revenue]]
+    │   Layout: [customer_id:integer, sum:bigint]
+    │   Estimates: {rows: 10 (140B), cpu: 0, memory: 0B, network: 0B}
+    │   revenue := sum
+    └─ TopN[count = 10, orderBy = [sum DESC NULLS LAST, customer_id ASC NULLS LAST]]
+       │   Layout: [customer_id:integer, sum:bigint]
+       │   Estimates: {rows: 10 (140B), cpu: ?, memory: ?, network: ?}
+       └─ LocalExchange[partitioning = SINGLE]
+          │   Layout: [customer_id:integer, sum:bigint]
+          │   Estimates: {rows: 10 (140B), cpu: 0, memory: 0B, network: 0B}
+          └─ RemoteSource[sourceFragmentIds = [1]]
+                 Layout: [customer_id:integer, sum:bigint]
+
+Fragment 1 [HASH]
+    Output layout: [customer_id, sum]
+    Output partitioning: SINGLE []
+    TopNPartial[count = 10, orderBy = [sum DESC NULLS LAST, customer_id ASC NULLS LAST]]
+    │   Layout: [customer_id:integer, sum:bigint]
+    │   Estimates: {rows: 10 (140B), cpu: ?, memory: ?, network: ?}
+    └─ LocalExchange[partitioning = SINGLE]
+       │   Layout: [customer_id:integer, sum:bigint]
+       │   Estimates: {rows: 10 (140B), cpu: 0, memory: 0B, network: 0B}
+       └─ TopNPartial[count = 10, orderBy = [sum DESC NULLS LAST, customer_id ASC NULLS LAST]]
+          │   Layout: [customer_id:integer, sum:bigint]
+          │   Estimates: {rows: 10 (140B), cpu: ?, memory: ?, network: ?}
+          └─ LocalExchange[partitioning = ROUND_ROBIN]
+             │   Layout: [customer_id:integer, sum:bigint]
+             │   Estimates: {rows: 32 (448B), cpu: 448, memory: 0B, network: 0B}
+             └─ TopNPartial[count = 10, orderBy = [sum DESC NULLS LAST, customer_id ASC NULLS LAST]]
+                │   Layout: [customer_id:integer, sum:bigint]
+                │   Estimates: {rows: 32 (448B), cpu: ?, memory: ?, network: ?}
+                └─ Aggregate[type = FINAL, keys = [customer_id]]
+                   │   Layout: [customer_id:integer, sum:bigint]
+                   │   Estimates: {rows: 3200000 (42.72MB), cpu: 170.90M, memory: 42.72MB, network: 0B}
+                   │   sum := sum(sum_0)
+                   └─ LocalExchange[partitioning = HASH, arguments = [customer_id::integer]]
+                      │   Layout: [customer_id:integer, sum_0:bigint]
+                      │   Estimates: {rows: 12800000 (170.90MB), cpu: 170.90M, memory: 0B, network: 0B}
+                      └─ RemoteSource[sourceFragmentIds = [2]]
+                             Layout: [customer_id:integer, sum_0:bigint]
+
+Fragment 2 [SOURCE]
+    Output layout: [customer_id, sum_0]
+    Output partitioning: HASH [customer_id]
+    Aggregate[type = PARTIAL, keys = [customer_id]]
+    │   Layout: [customer_id:integer, sum_0:bigint]
+    │   Estimates: {rows: 12800000 (170.90MB), cpu: ?, memory: ?, network: ?}
+    │   sum_0 := sum(expr)
+    └─ ScanProject[table = lake:bench:many]
+           Layout: [expr:bigint, customer_id:integer]
+           Estimates: {rows: 12800000 (170.90MB), cpu: 122.07M, memory: 0B, network: 0B}/{rows: 12800000 (170.90MB), cpu: 170.90M, memory: 0B, network: 0B}
+           expr := CAST(cents AS bigint)
+           customer_id := customer_id:int:REGULAR
+           cents := cents:int:REGULAR

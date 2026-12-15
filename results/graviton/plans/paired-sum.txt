@@ -1,0 +1,46 @@
+Trino version: 484
+Queued: 3.76ms, Analysis: 2.95ms, Planning: 38.18ms, Execution: 236.55ms, Finishing: 0.00ns
+Fragment 1 [SINGLE]
+    CPU: 1.40ms, Scheduled: 2.84ms, Blocked 226.18ms (Input: 125.37ms, Output: 0.00ns), Input: 16 rows (288B); per task: avg.: 16.00 std.dev.: 0.00, Output: 1 row (18B)
+    Peak Memory: 184B, Tasks count: 1; per task: max: 184B
+    Output layout: [sum, sum_1]
+    Output partitioning: SINGLE []
+    Aggregate[type = FINAL]
+    │   Layout: [sum:bigint, sum_1:bigint]
+    │   Estimates: {rows: 1 (18B), cpu: 202.50M, memory: 18B, network: 0B}
+    │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 1 row (18B)
+    │   Input avg.: 16.00 rows, Input std.dev.: 0.00%
+    │   sum := sum(sum_2)
+    │   sum_1 := sum(sum_3)
+    └─ LocalExchange[partitioning = SINGLE]
+       │   Layout: [sum_2:bigint, sum_3:bigint]
+       │   Estimates: {rows: 11796480 (202.50MB), cpu: 0, memory: 0B, network: 0B}
+       │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 101.00ms (44.69%), Output: 16 rows (288B)
+       │   Input avg.: 8.00 rows, Input std.dev.: 75.00%
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [sum_2:bigint, sum_3:bigint]
+              CPU: 1.00ms (0.61%), Scheduled: 2.00ms (0.34%), Blocked: 125.00ms (55.31%), Output: 16 rows (288B)
+              Input avg.: 8.00 rows, Input std.dev.: 75.00%
+
+Fragment 2 [SOURCE]
+    CPU: 164.36ms, Scheduled: 581.66ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 11796480 rows (112.50MB); per task: avg.: 11796480.00 std.dev.: 0.00, Output: 16 rows (288B)
+    Peak Memory: 184B, Tasks count: 1; per task: max: 184B
+    Output layout: [sum_2, sum_3]
+    Output partitioning: SINGLE []
+    Aggregate[type = PARTIAL]
+    │   Layout: [sum_2:bigint, sum_3:bigint]
+    │   Estimates: {rows: 11796480 (202.50MB), cpu: ?, memory: ?, network: ?}
+    │   CPU: 15.00ms (9.15%), Scheduled: 73.00ms (12.52%), Blocked: 0.00ns (0.00%), Output: 16 rows (288B)
+    │   Input avg.: 737280.00 rows, Input std.dev.: 0.00%
+    │   sum_2 := sum(expr)
+    │   sum_3 := sum(expr_0)
+    └─ ScanProject[table = lake:bench:base]
+           Layout: [expr:bigint, expr_0:bigint]
+           Estimates: {rows: 11796480 (202.50MB), cpu: 112.50M, memory: 0B, network: 0B}/{rows: 11796480 (202.50MB), cpu: 202.50M, memory: 0B, network: 0B}
+           CPU: 148.00ms (90.24%), Scheduled: 508.00ms (87.14%), Blocked: 0.00ns (0.00%), Output: 11796480 rows (202.50MB)
+           Input avg.: 737280.00 rows, Input std.dev.: 0.00%
+           expr := CAST(customer_id AS bigint)
+           expr_0 := CAST(cents AS bigint)
+           customer_id := customer_id:int:REGULAR
+           cents := cents:int:REGULAR
+           Input: 11796480 rows (112.50MB), Filtered: 0.00%, Physical input: 90.75MB, Physical input time: 19.56ms, Splits: 16, Splits generation wait time: 2.16ms

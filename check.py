@@ -45,7 +45,14 @@ def run_check():
         chart = subprocess.check_output([sys.executable, ROOT / "docs" / "plot.py", lab / "paired.csv"])
         if chart != (ROOT / "docs" / "lookup-time.svg").read_bytes():
             raise ValueError("The README chart differs from the published data")
-        print("The README chart matches the regenerated data.")
+        print("The lookup chart matches the regenerated data.")
+        subprocess.run([sys.executable, ROOT / "benchmark" / "three_summary.py",
+                        RESULTS / "three-way", "--check"], check=True)
+        sql_chart = subprocess.check_output([sys.executable, ROOT / "docs" / "three_way_plot.py"])
+        if sql_chart != (ROOT / "docs" / "three-way.svg").read_bytes():
+            raise ValueError("SQL latency chart differs from the published data")
+        print("The three-way SQL chart matches the regenerated data.")
+        subprocess.run([sys.executable, ROOT / "docs" / "instructions.py", "--check"], check=True)
 
 
 if __name__ == "__main__":

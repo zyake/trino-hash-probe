@@ -2,13 +2,29 @@
 
 **Can a DuckDB-style pass over upcoming buckets make Trino's `GROUP BY` faster?** In this ARM64 experiment, it helped when each hash table was large. With 100,000 groups, the same pass made isolated lookups slower.
 
-[Read the benchmark report](REPORT.md) · [Inspect the guarded patch](patches/trino-484-guarded.patch) · [Reproduce the results](REPRODUCING.md)
+**[DuckDB vs Trino — execution paths and instructions per row](COMPARISON.md)**
+
+On two Graviton4 cores, Trino retired 5.54× as many instructions per input row as DuckDB for a 100k-group aggregation. The comparison report shows where the instructions went, how integer widening affected SUM, and why better cache locality closed only part of the gap.
+
+[Three-way timings](THREE_WAY.md) · [Trino patch report](REPORT.md) · [Guarded patch](patches/trino-484-guarded.patch) · [Reproduce the results](REPRODUCING.md)
+
+## Trino vs DuckDB on identical Parquet files
+
+The chart below uses a separate four-CPU local ARM64 run.
+
+![Median SQL query times for the original Trino 484, guarded Trino and DuckDB 2.0.1](docs/three-way.svg)
+
+With 6.4 million groups, median latency fell from **678.2 ms to 654.9 ms** with the guarded patch. DuckDB took **175.8 ms**. The change closed 4.6% of the gap. At 100,000 groups the guarded build was 11.6% slower than original Trino. All three engines returned matching sums and counts across 9.7 million groups.
+
+[Run the three-way benchmark](REPRODUCING.md#compare-trino-guarded-trino-and-duckdb) · [Results and limitations](THREE_WAY.md) · [Raw trials](results/three-way/)
+
+## Isolated Trino lookup performance
 
 ![Median change in lookup time by group count, from 8.6% slower at 100,000 groups to 39.1% faster at 6.4 million.](docs/lookup-time.svg)
 
 The chart measures random lookups of existing INTEGER keys in one prefilled table. A win means the version with early reads took less time in a paired trial. [Raw samples](results/runs/scale.csv) · [Paired statistics](results/paired.csv)
 
-## How much carries through to SQL?
+## Earlier paired Trino experiment
 
 Trino can split one query's groups among several tables. The guarded version runs the extra pass only when an individual table has at least **2,097,152 slots**. The threshold comes from the lookup measurements above.
 
@@ -20,7 +36,7 @@ Trino can split one query's groups among several tables. The guarded version run
 
 Each row summarizes 24 randomized pairs of full queries over 12.8 million synthetic rows in two JVMs. Negative percentages mean less time. Coverage comes from separate, untimed [capacity traces](results/runs/capacity.csv).
 
-At four-way concurrency with 3.2M keys, the guard skipped the entire pass. The observed difference there reflects run-to-run variation. At 6.4M keys, latency improved in 10 of 12 pairs in one JVM and 6 of 12 in the other. **Keep the parallelism.** The four-way baseline completed the 3.2M-key query faster than the optimized single-table run.
+At four-way concurrency with 3.2M keys, the guard skipped the entire pass. The observed difference there is consistent with run-to-run variation. At 6.4M keys, latency improved in 10 of 12 pairs in one JVM and 6 of 12 in the other. **Keep the parallelism.** The four-way baseline completed the 3.2M-key query faster than the optimized single-table run.
 
 ## What changed?
 
@@ -40,10 +56,10 @@ With Python 3.10+, Git and Bash, run the following from the repository root.
 python3 check.py
 ```
 
-This offline check applies both patches to the bundled upstream files, verifies source fingerprints, rebuilds the summaries and chart, and checks the recorded result digests. The [Docker instructions](REPRODUCING.md) explain how to run fresh queries and correctness tests.
+This offline check applies both patches to the bundled upstream files, verifies source fingerprints, rebuilds the summaries and charts, and checks the recorded result digests. The [Docker instructions](REPRODUCING.md) explain how to run fresh queries and correctness tests.
 
 ## Scope
 
-Independent experiment on one local ARM64 host with a four-CPU quota and a 3 GiB Trino container. DuckDB generated the data and reference answers. All timed SQL comparisons are between Trino variants. Results depend on the machine, key distribution, JVM and parallelism. The cutoff is experimental.
+The hardware counters come from a two-core Graviton4 instance. The patch experiments used a separate local ARM64 host with a four-CPU quota and 3 GiB per engine. DuckDB generated the synthetic data and reference answers. The three-way benchmark times both engines in separate processes. The earlier Trino-only experiment alternated the optimization within each JVM. Results depend on the machine, key distribution, JVM and parallelism. The cutoff is experimental.
 
 The repository includes the two relevant source files from [Trino 484](https://github.com/trinodb/trino/tree/484/core/trino-main/src/main/java/io/trino/operator) with their original headers. See [Apache License 2.0](LICENSE).

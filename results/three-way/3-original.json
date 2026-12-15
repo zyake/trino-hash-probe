@@ -1,0 +1,23 @@
+{
+  "version": "484",
+  "task_concurrency": "4",
+  "guarded": false,
+  "sample_gaps_us": [
+    59,
+    31,
+    35,
+    55,
+    26,
+    27,
+    27,
+    23,
+    24,
+    23
+  ],
+  "cases": [
+    "sum",
+    "100k",
+    "3.2M",
+    "6.4M"
+  ]
+}

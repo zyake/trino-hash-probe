@@ -12,7 +12,29 @@ python3 check.py
 
 The checker works in a temporary directory. It applies both patches to the two upstream files, checks all six Java source hashes, rebuilds the CSVs from the captured trials, checks both large-query result logs against the DuckDB digests, and recreates the README figure. The archived digests establish what the recorded checks found. Run the Docker experiment to regenerate them from the data.
 
-## Run the experiment in Docker
+## Verify the instruction comparison
+
+Use `python3 docs/instructions.py --check` to recalculate instruction and cache metrics, the Trino type controls, and the disjoint sample shares from [archived Graviton4 data](results/graviton/README.md). This is an offline calculation. The Docker replay below measures elapsed and container CPU time on the local host.
+
+## Compare Trino, guarded Trino and DuckDB
+
+[The three-way comparison](THREE_WAY.md) uses two separate Trino builds and the DuckDB CLI. Use a quiet Docker host with at least four CPUs, enough memory for a 3 GiB container and a separate client, and several GB of free disk space. Run from the repository root.
+
+```sh
+bash benchmark/three_way.sh
+```
+
+The runner recreates the synthetic data and starts the engines one at a time. It saves new timings, query plans and checksums under `benchmark/build/compare/`. An existing comparison directory is moved into a new archive under `benchmark/build/`. The runner stops its containers and removes its own Docker data volume on exit. It does not publish any ports.
+
+Rebuild a chart from your own measurements with
+
+```sh
+python3 docs/three_way_plot.py benchmark/build/compare/summary.csv > benchmark/build/compare/latency.svg
+```
+
+For an offline check of the captured comparison, run `python3 benchmark/three_summary.py results/three-way --check`. This validates the recorded answers, schedules, counts, digests and summaries. The archived results are independent of fresh runs.
+
+## Run the original Trino patch experiment in Docker
 
 Allow at least four CPUs, enough memory for a 3 GiB Trino container plus its client, and several GB of disk space. The recorded run used Linux ARM64 containers on macOS. The [image configuration](benchmark/config.sh) pins Trino and DuckDB by digest. The lightweight HTTP client uses the Python 3.13 Alpine tag.
 

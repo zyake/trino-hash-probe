@@ -1,5 +1,7 @@
 # When early bucket reads help Trino 484
 
+This report covers the original patch experiment. See the [DuckDB comparison and instruction profiles](COMPARISON.md) for the wider investigation. For elapsed times against DuckDB, see the [three-way comparison](THREE_WAY.md) from December 15.
+
 **The size of each active hash table predicted whether early reads would help.** A query with millions of distinct keys can still build several small tables. With 100,000 keys the extra pass slowed the lookup loop. With 3.2 million keys in one table the full grouped query took about 16% less time.
 
 Local measurements, December 13, 2026. Linux ARM64 Docker containers on a Mac, Trino 484, Corretto 25.0.5.1, one coordinator/worker JVM, a quota of four CPUs, 3 GiB, Hive reading local uncompressed Parquet. This experiment measures elapsed time and Trino's CPU time. It did not measure hardware cache misses, memory latency, or a DuckDB performance baseline.
