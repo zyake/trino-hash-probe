@@ -10,6 +10,8 @@
 
 The three causes interact. The representation determines which addresses the CPU needs. Dependencies determine when it can start each read. Locality affects how long it waits. Adding these percentages would count some of the same work more than once.
 
+**Does the JVM scatter every field across the heap?** No. We measured two adjacent integer fields in HotSpot. Trino's extra reads come from storing the group ID and key in separate arrays. [Compare the three memory layouts](#where-the-key-lives-in-trino-and-duckdb) to see which reads the packed Java prototype removes.
+
 ## Workload and scope
 
 ```sql
@@ -107,6 +109,72 @@ The CPU retired nearly as many instructions but spent fewer cycles doing it. Bra
 
 ![Paired full-query savings with a fixed SUM path. Specialized comparison saved 5.8%, packed records 12.7%, and bounded direct indexing 33.2%.](docs/lookup-variants.svg)
 
+### Where the key lives in Trino and DuckDB
+
+For a successful lookup of customer 42, follow the data needed to verify the candidate. The key and group ID below are illustrative. Each arrow indicates a dependency, and a read may hit in cache.
+
+```text
+Trino 484      [fingerprint] → [group ID 2051] → [block reference] → [key 42]
+DuckDB 2.0.1   [salt | row pointer] → [row containing key 42]
+Packed Trino   [fingerprint] → [key 42 | group ID 2051]
+```
+
+| Implementation | What the CPU can do after a fingerprint match |
+|---|---|
+| [Trino 484](benchmark/original/FlatHash.java#L449-L489) | Use the group ID to select a block and locate the five-byte record inside it. |
+| [DuckDB 2.0.1](https://github.com/duckdb/duckdb/blob/v2.0.1/src/execution/aggregate_hashtable.cpp#L975-L986) | Follow the row pointer to compare the key. The [default 64-bit entry](https://github.com/duckdb/duckdb/blob/v2.0.1/src/include/duckdb/execution/ht_entry.hpp#L20-L51) combines a 16-bit hash fingerprint (salt) with a 48-bit pointer. |
+| [Packed Trino](patches/trino-484-integer.patch#L143-L161) | Load one Java `long`, compare the upper 32 bits with the input key and return the lower 32 bits as the group ID on a match. |
+
+The diagram ends at key verification. It omits batching, retries and access to the SUM state. Counting arrows cannot predict the latency of a complete query.
+
+### What the JVM actually stores
+
+We inspected a small Java class with two `int` fields in the [pinned Trino 484 image](benchmark/config.sh) on ARM64 using Corretto 25.0.5.1. HotSpot placed `key` at byte offset **12** and `groupId` at **16** within the same object. The difference between an array of references and an array of values matters here.
+
+| Container | Storage for consecutive elements | Evidence |
+|---|---|---|
+| C++ `std::vector<Entry>` with two 32-bit fields | Entries sit side by side, typically 8 bytes each | Illustrative C++ layout, distinct from DuckDB's actual entry above |
+| Java `Entry[]` | References sit 4 bytes apart. Each refers to a separate object when populated with distinct entries. | Measured reference stride |
+| Java `byte[][]` | Block references sit 4 bytes apart. Bytes inside each block sit 1 byte apart. | Measured both strides |
+| Java `long[]` | Packed key and ID pairs sit 8 bytes apart. | Measured value stride |
+
+[Trino's `FlatHash`](benchmark/original/FlatHash.java#L73-L75) already uses primitive arrays. For roughly 100,000 groups, it stores keys in **98 byte arrays** of 1,024 records each. Groups in one block share a single array header. The cost arises when the CPU must read an ID and a block reference before it can address a key. Packing shortens this path while keeping the data on the Java heap.
+
+<details>
+<summary>Reproduce the field offsets and array strides</summary>
+
+Run from the repository root. This diagnostic uses HotSpot's internal layout API in a separate JVM. Offsets and reference widths can change with JVM settings. The [JVM specification](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.7) leaves object representation to the implementation.
+
+```bash
+source benchmark/config.sh
+docker run --rm -i --network none --cpus 1 --memory 512m --entrypoint bash "$TRINO" -ec '
+  cd /tmp
+  cat > Layout.java
+  java -version
+  javac Layout.java
+  java --sun-misc-unsafe-memory-access=allow Layout
+' <<'JAVA'
+import sun.misc.Unsafe;
+
+class Layout {
+    static final class Entry { int key; int groupId; }
+    public static void main(String[] args) throws Exception {
+        var field = Unsafe.class.getDeclaredField("theUnsafe");
+        field.setAccessible(true);
+        var api = (Unsafe) field.get(null);
+        for (var name : new String[]{"key", "groupId"}) {
+            System.out.println(name + " offset " + api.objectFieldOffset(Entry.class.getDeclaredField(name)));
+        }
+        for (var type : new Class<?>[]{Entry[].class, int[].class, long[].class, byte[].class, byte[][].class}) {
+            System.out.println(type.getSimpleName() + " stride " + api.arrayIndexScale(type));
+        }
+    }
+}
+JAVA
+```
+
+</details>
+
 ### The cost of a separate key store
 
 At the end of a typical partial aggregation, around 99,940 distinct groups occupied a table with 131,072 slots. Its main array payloads were approximately 128 KiB for control bytes, 512 KiB for group IDs and 490 KiB for 98 blocks of 1,024 five-byte records. That totals **1.10 MiB per partial table** before headers, block references, aggregate state and temporary storage. This estimate applies to a single table and does not imply all 16 tables were simultaneously resident.
@@ -130,9 +198,13 @@ The specialized loop changes key access, comparison and group-ID return. The 5.8
 
 ## What this explains about the DuckDB gap
 
+**Locality has a measurable effect within Java. The share of the gap attributable to the JVM remains unknown.** Reordering records for the same shuffled lookups saved 13.5% at 100k keys and 22.7% at 800k. Packing alone saved a median 3.7% of full-query time against the specialized loop, with losses in 18 of 48 rounds. The first test changes which records are nearby. The second changes how the lookup reaches them and increases the table's footprint.
+
 The [combined benchmark](OPTIMIZATION.md) changed both lookup and SUM. Packed Trino took 202.4 ms against 300.8 ms for unmodified Trino and 136.5 ms for DuckDB. That **32.7%** Trino reduction cannot be credited to packing alone. Dense indexing had the strongest lookup-only result, yet in the combined experiment it beat packed in one of three runs and roughly tied stock in the third. These differences are why the three mechanisms need separate tests.
 
 **Engineering priority.** Try the specialized INTEGER loop first as a comparison baseline. Then evaluate a packed index that replaces the old slot array. Measure the memory trade-off, cycles and cache refills on the same host. Use a direct array only when bounds are reliable, the range fits a memory budget and a fallback handles unexpected input. Test nulls, skew, sparse keys and larger tables before considering deployment.
+
+**How to isolate the language effect.** Compare a Java `long[]` and a C++ array of 64-bit values with identical slot contents, hash function, probe order, load factor and output checks. Warm up both implementations and measure instructions, cycles and cache refills per successful lookup on the same CPU. This comparison remains open.
 
 ## Evidence and reproduction
 
