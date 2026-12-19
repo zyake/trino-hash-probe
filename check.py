@@ -1,4 +1,4 @@
-"""Check both patches and reproduce the published summaries and charts offline."""
+"""Check benchmark patches and reproduce the published summaries and charts offline."""
 
 import os
 from pathlib import Path
@@ -65,6 +65,7 @@ def run_check():
         if jit_chart != (ROOT / "docs" / "jit.svg").read_bytes():
             raise ValueError("JIT warm-up chart differs from the archived timings")
         print("JIT summaries and warm-up chart match all nine JVM runs.")
+        subprocess.run([sys.executable, ROOT / "benchmark" / "integer" / "check.py"], check=True)
 
 
 if __name__ == "__main__":

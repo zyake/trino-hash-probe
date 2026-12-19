@@ -10,3 +10,7 @@ __pycache__/
 /benchmark/runs/
 /benchmark/*.csv
 /benchmark/*.log
+
+/trino-combined.*/
+/trino-lookup.*/
+/trino-sum.*/

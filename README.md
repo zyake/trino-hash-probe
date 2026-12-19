@@ -1,4 +1,16 @@
-# Early hash-table reads in Trino 484
+# Trino 484 aggregation performance
+
+**[Random integer keys, direct SUM and the DuckDB comparison](OPTIMIZATION.md)**
+
+On 11.8 million rows with 100,000 dispersed customer IDs, packed keys plus direct INTEGER SUM reduced median grouped latency from **300.8 to 202.4 ms**. DuckDB took **136.5 ms**. The packed prototype beat stock Trino in all three runs. A dense array won one run against packed keys and required a known key range.
+
+![Median GROUP BY and SUM latency with the three process medians for each engine](docs/integer.svg)
+
+A separate [shuffled lookup test](OPTIMIZATION.md#isolate-random-record-access) kept hash slots and collision paths fixed. Aligning the stored records with the probes cut lookup time by 13.5% at 100,000 keys and 22.7% at 800,000 keys. The [experimental patch](patches/trino-484-integer.patch) supports a narrow benchmark workload. It is unsafe for general queries.
+
+[Trial data and plans](results/combined/) · [Randomized lookup evidence](results/lookup/) · [Reproduction instructions](REPRODUCING.md#integer-experiments)
+
+## Earlier experiments
 
 **Can a DuckDB-style pass over upcoming buckets make Trino's `GROUP BY` faster?** In this ARM64 experiment, it helped when each hash table was large. With 100,000 groups, the same pass made isolated lookups slower.
 
@@ -60,10 +72,10 @@ With Python 3.10+, Git and Bash, run the following from the repository root.
 python3 check.py
 ```
 
-This offline check applies both patches to the bundled upstream files, verifies source fingerprints, rebuilds the summaries and charts, and checks the recorded result digests. The [Docker instructions](REPRODUCING.md) explain how to run fresh queries and correctness tests.
+This offline check applies the three experimental patches to the bundled upstream files, verifies source fingerprints, rebuilds the summaries and charts, and checks the recorded result digests. The [Docker instructions](REPRODUCING.md) explain how to run fresh queries and correctness tests.
 
 ## Scope
 
 The hardware counters come from a two-core Graviton4 instance. The patch experiments used a separate local ARM64 host with a four-CPU quota and 3 GiB per engine. DuckDB generated the synthetic data and reference answers. The three-way benchmark times both engines in separate processes. The earlier Trino-only experiment alternated the optimization within each JVM. Results depend on the machine, key distribution, JVM and parallelism. The cutoff is experimental.
 
-The repository includes the two relevant source files from [Trino 484](https://github.com/trinodb/trino/tree/484/core/trino-main/src/main/java/io/trino/operator) with their original headers. See [Apache License 2.0](LICENSE).
+The repository includes the relevant source files from [Trino 484](https://github.com/trinodb/trino/tree/484/core/trino-main/src/main/java/io/trino/operator) with their original headers. See [Apache License 2.0](LICENSE).

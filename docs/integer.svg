@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 356" role="img" aria-labelledby="title summary" font-family="system-ui, sans-serif">
+<title id="title">Latency on dispersed integer keys</title>
+<desc id="summary">Range and median of three process medians in milliseconds. DuckDB was fastest. Packed Trino beat stock Trino in all three grouped runs.</desc>
+<rect width="920" height="356" fill="#fafbfd" rx="12"/>
+<text x="24" y="33" text-anchor="start" fill="#1a2d43" font-size="21" font-weight="650">Query latency on 11.8 million rows</text>
+<text x="24" y="59" text-anchor="start" fill="#1a2d43" font-size="15" font-weight="400">Each dot is a process median. The larger dot marks the middle run by time. Lower is faster.</text>
+<text x="177" y="99" text-anchor="start" fill="#1a2d43" font-size="17" font-weight="650">GROUP BY · 100,000 keys</text>
+<path d="M177.0 113 V291" stroke="#d2dae5" />
+<text x="177.0" y="314" text-anchor="middle" fill="#1a2d43" font-size="14" font-weight="400">0</text>
+<path d="M265.0 113 V291" stroke="#d2dae5" />
+<text x="265.0" y="314" text-anchor="middle" fill="#1a2d43" font-size="14" font-weight="400">100</text>
+<path d="M353.0 113 V291" stroke="#d2dae5" />
+<text x="353.0" y="314" text-anchor="middle" fill="#1a2d43" font-size="14" font-weight="400">200</text>
+<path d="M441.0 113 V291" stroke="#d2dae5" />
+<text x="441.0" y="314" text-anchor="middle" fill="#1a2d43" font-size="14" font-weight="400">300</text>
+<text x="507" y="314" text-anchor="end" fill="#1a2d43" font-size="14" font-weight="400">ms</text>
+<text x="24" y="141" text-anchor="start" fill="#087561" font-size="16" font-weight="650">DuckDB</text>
+<path d="M261.76 136 H304.56" stroke="#087561" stroke-opacity=".56" stroke-width="3"/>
+<circle cx="261.76" cy="136" r="4" stroke="#087561" stroke-width="2" fill="#fafbfd"/>
+<circle cx="304.56" cy="136" r="4" stroke="#087561" stroke-width="2" fill="#fafbfd"/>
+<circle cx="297.11" cy="136" r="6.5" fill="#087561"/>
+<text x="507" y="141" text-anchor="end" fill="#087561" font-size="16" font-weight="650">136.5</text>
+<text x="24" y="186" text-anchor="start" fill="#325995" font-size="16" font-weight="650">Trino · packed</text>
+<path d="M335.22 181 H367.21" stroke="#325995" stroke-opacity=".56" stroke-width="3"/>
+<circle cx="335.22" cy="181" r="4" stroke="#325995" stroke-width="2" fill="#fafbfd"/>
+<circle cx="367.21" cy="181" r="4" stroke="#325995" stroke-width="2" fill="#fafbfd"/>
+<circle cx="355.12" cy="181" r="6.5" fill="#325995"/>
+<text x="507" y="186" text-anchor="end" fill="#325995" font-size="16" font-weight="650">202.4</text>
+<text x="24" y="231" text-anchor="start" fill="#8050a1" font-size="16" font-weight="650">Trino · dense</text>
+<path d="M350.64 226 H419.46" stroke="#8050a1" stroke-opacity=".56" stroke-width="3"/>
+<circle cx="350.64" cy="226" r="4" stroke="#8050a1" stroke-width="2" fill="#fafbfd"/>
+<circle cx="419.46" cy="226" r="4" stroke="#8050a1" stroke-width="2" fill="#fafbfd"/>
+<circle cx="382.32" cy="226" r="6.5" fill="#8050a1"/>
+<text x="507" y="231" text-anchor="end" fill="#8050a1" font-size="16" font-weight="650">233.3</text>
+<text x="24" y="276" text-anchor="start" fill="#516075" font-size="16" font-weight="650">Stock Trino</text>
+<path d="M381.8 271 H444.23" stroke="#516075" stroke-opacity=".56" stroke-width="3"/>
+<circle cx="381.8" cy="271" r="4" stroke="#516075" stroke-width="2" fill="#fafbfd"/>
+<circle cx="444.23" cy="271" r="4" stroke="#516075" stroke-width="2" fill="#fafbfd"/>
+<circle cx="441.68" cy="271" r="6.5" fill="#516075"/>
+<text x="507" y="276" text-anchor="end" fill="#516075" font-size="16" font-weight="650">300.8</text>
+<text x="551" y="99" text-anchor="start" fill="#1a2d43" font-size="17" font-weight="650">Two sums</text>
+<path d="M551.0 113 V291" stroke="#d2dae5" />
+<text x="551.0" y="314" text-anchor="middle" fill="#1a2d43" font-size="14" font-weight="400">0</text>
+<path d="M639.0 113 V291" stroke="#d2dae5" />
+<text x="639.0" y="314" text-anchor="middle" fill="#1a2d43" font-size="14" font-weight="400">100</text>
+<path d="M727.0 113 V291" stroke="#d2dae5" />
+<text x="727.0" y="314" text-anchor="middle" fill="#1a2d43" font-size="14" font-weight="400">200</text>
+<path d="M815.0 113 V291" stroke="#d2dae5" />
+<text x="815.0" y="314" text-anchor="middle" fill="#1a2d43" font-size="14" font-weight="400">300</text>
+<text x="881" y="314" text-anchor="end" fill="#1a2d43" font-size="14" font-weight="400">ms</text>
+<path d="M564.98 136 H574.35" stroke="#087561" stroke-opacity=".56" stroke-width="3"/>
+<circle cx="564.98" cy="136" r="4" stroke="#087561" stroke-width="2" fill="#fafbfd"/>
+<circle cx="574.35" cy="136" r="4" stroke="#087561" stroke-width="2" fill="#fafbfd"/>
+<circle cx="570.44" cy="136" r="6.5" fill="#087561"/>
+<text x="881" y="141" text-anchor="end" fill="#087561" font-size="16" font-weight="650">22.1</text>
+<path d="M590.01 181 H619.54" stroke="#325995" stroke-opacity=".56" stroke-width="3"/>
+<circle cx="590.01" cy="181" r="4" stroke="#325995" stroke-width="2" fill="#fafbfd"/>
+<circle cx="619.54" cy="181" r="4" stroke="#325995" stroke-width="2" fill="#fafbfd"/>
+<circle cx="619.5" cy="181" r="6.5" fill="#325995"/>
+<text x="881" y="186" text-anchor="end" fill="#325995" font-size="16" font-weight="650">77.8</text>
+<path d="M624.04 226 H633.31" stroke="#8050a1" stroke-opacity=".56" stroke-width="3"/>
+<circle cx="624.04" cy="226" r="4" stroke="#8050a1" stroke-width="2" fill="#fafbfd"/>
+<circle cx="633.31" cy="226" r="4" stroke="#8050a1" stroke-width="2" fill="#fafbfd"/>
+<circle cx="631.49" cy="226" r="6.5" fill="#8050a1"/>
+<text x="881" y="231" text-anchor="end" fill="#8050a1" font-size="16" font-weight="650">91.5</text>
+<path d="M633.14 271 H680.53" stroke="#516075" stroke-opacity=".56" stroke-width="3"/>
+<circle cx="633.14" cy="271" r="4" stroke="#516075" stroke-width="2" fill="#fafbfd"/>
+<circle cx="680.53" cy="271" r="4" stroke="#516075" stroke-width="2" fill="#fafbfd"/>
+<circle cx="642.35" cy="271" r="6.5" fill="#516075"/>
+<text x="881" y="276" text-anchor="end" fill="#516075" font-size="16" font-weight="650">103.8</text>
+<text x="24" y="342" text-anchor="start" fill="#1a2d43" font-size="14" font-weight="400">Trino 484 and DuckDB 2.0.1   ·   Local ARM64   ·   Four-CPU quota   ·   20 timed queries per point</text>
+</svg>

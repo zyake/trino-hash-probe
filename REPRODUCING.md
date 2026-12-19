@@ -98,3 +98,24 @@ After a full replay, recompute local results and generate a fresh chart with
 bash benchmark/analyze.sh
 python3 docs/plot.py benchmark/paired.csv > benchmark/build/lookup-time.svg
 ```
+
+## Integer experiments
+
+The [random-key report](OPTIMIZATION.md) separates the combined SQL test, the isolated lookup study, and the SUM-only test. Each command below is independent. Run them one at a time from a clean checkout on an otherwise quiet local ARM64 machine with Docker, Python 3.10+, Bash, Git and shasum. Allow disk space for the pinned database images, synthetic files and per-run output. Git must be available as `git`, or set `GIT` to its executable path.
+
+```sh
+# Main comparison with unmodified Trino 484 and DuckDB 2.0.1
+bash benchmark/integer/replay.sh combined
+
+# Instrumented trace, randomized lookup implementations and stock locality test
+bash benchmark/integer/replay.sh lookup
+
+# Direct SUM control with explicit casts in the same JVM
+bash benchmark/integer/replay.sh sum
+```
+
+Each command prints the name of a new directory, uses a separate labeled volume for the synthetic files and removes that volume on normal exit. The output directory retains logs, a temporary JAR and the summary files. Use a disposable checkout or a directory outside your checkout for new runs. For an external output directory, invoke the script by its absolute path. The script uses no AWS resources. Docker may pull the [configured images](benchmark/config.sh).
+
+The [staging script](benchmark/integer/stage.sh) applies [the patch](patches/trino-484-integer.patch) to the bundled Trino 484 sources for the combined and SUM tests. The lookup study [generates separate diagnostic and timing builds](benchmark/integer/lookup/generate.py). The stock engine in the combined study runs the original image without a replacement JAR. The two modified server processes select the packed and bounded dense paths using JVM system property `bench.lookup` values 4 and 5. These builds assume the synthetic schema and must stay isolated from general SQL.
+
+For a local check of the published results without running Docker, use `python3 benchmark/integer/check.py`. It stages each study in a temporary directory, checks the generated source hashes against the tested files, validates the archived query results and regenerates the timing summaries and chart. The repository-wide `python3 check.py` includes these checks.

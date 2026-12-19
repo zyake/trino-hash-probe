@@ -1,0 +1,196 @@
+--- a/core/trino-main/src/main/java/io/trino/operator/aggregation/BigintSumAggregation.java
++++ b/core/trino-main/src/main/java/io/trino/operator/aggregation/BigintSumAggregation.java
+@@ -40,6 +40,12 @@
+     {
+         state.setNull(false);
+         state.setValue(BigintOperators.add(state.getValue(), value));
++    }
++
++    @InputFunction
++    public static void sumInteger(@AggregationState NullableLongState state, @SqlType(StandardTypes.INTEGER) long value)
++    {
++        sum(state, value);
+     }
+ 
+     @CombineFunction
+--- a/core/trino-main/src/main/java/io/trino/operator/FlatGroupByHash.java
++++ b/core/trino-main/src/main/java/io/trino/operator/FlatGroupByHash.java
+@@ -531,11 +531,14 @@
+                     return false;
+                 }
+ 
+-                hashGenerator.hashBlocksBatched(blocks, hashes, lastPosition, batchSize);
+-                for (int i = 0, position = lastPosition; i < batchSize; i++, position++) {
+-                    groupIds[position] = flatHash.putIfAbsent(blocks, position, hashes[i]);
++                if (flatHash.mode != 5) hashGenerator.hashBlocksBatched(blocks, hashes, lastPosition, batchSize);
++                if (flatHash.mode>=3) {
++                    flatHash.processSpecial(blocks,lastPosition,batchSize,hashes,groupIds);
++                } else {
++                    for (int i = 0, position = lastPosition; i < batchSize; i++, position++) {
++                        groupIds[position] = flatHash.putIfAbsent(blocks, position, hashes[i]);
++                    }
+                 }
+-
+                 lastPosition += batchSize;
+                 remainingPositions -= batchSize;
+             }
+--- a/core/trino-main/src/main/java/io/trino/operator/FlatHash.java
++++ b/core/trino-main/src/main/java/io/trino/operator/FlatHash.java
+@@ -79,6 +79,33 @@
+     private int capacity;
+     private int mask;
+     private int nextGroupId;
++    void processSpecial(Block[] blocks,int start,int count,long[] hashes,int[] out) {
++        if(blocks.length!=1 || !(blocks[0] instanceof io.trino.spi.block.IntArrayBlock in) || in.hasNull()) throw new AssertionError("Only plain no-null INTEGER");
++        if(mode==3) {
++            for(int i=0;i<count;i++) out[start+i]=insertRaw(blocks,start+i,hashes[i],in.getInt(start+i));
++        } else if(mode==4) {
++            for(int i=0;i<count;i++) out[start+i]=insertPacked(blocks,start+i,hashes[i],in.getInt(start+i));
++        } else if(mode==5) {
++            for(int i=0;i<count;i++) out[start+i]=direct(blocks,start+i,in.getInt(start+i));
++        } else throw new AssertionError();
++    }
++
++    final int mode = Integer.getInteger("bench.lookup", 0);
++    private static final VarHandle INT = MethodHandles.byteArrayViewVarHandle(int[].class, LITTLE_ENDIAN);
++    private long[] packed;
++
++    private int rawKey(int id) {
++        return (int)INT.get(getFixedSizeRecords(id),getFixedRecordOffset(id)+1);
++    }
++    private long pair(int id) {
++        return ((long)rawKey(id)<<32) | (id & 0xffffffffL);
++    }
++    private int direct(Block[] b, int pos, int key) {
++        if (key<0 || key>=100000) throw new AssertionError("Outside known dense domain");
++        int id=groupIdsByHash[key];
++        return id>=0 ? id : addNewGroup(key,b,pos,0L);
++    }
++
+     private int maxFill;
+ 
+     public FlatHash(FlatHashStrategy flatHashStrategy, boolean cacheHashValue, int expectedSize, UpdateMemory checkMemoryReservation)
+@@ -98,6 +125,10 @@
+         this.fixedRecordSize = fixedValueOffset + flatHashStrategy.getTotalFlatFixedLength();
+ 
+         this.capacity = max(VECTOR_LENGTH, computeCapacity(expectedSize, DEFAULT_LOAD_FACTOR));
++        if (mode==1 || mode==5) capacity=131072;
++        if (mode==2) capacity=262144;
++        if (mode==4) packed=new long[capacity];
++        if (mode>=3 && (fixedRecordSize!=5 || cacheHashValue || hasVariableData)) throw new AssertionError("Only uncached INTEGER allowed");
+         this.mask = capacity - 1;
+         this.maxFill = calculateMaxFill(capacity);
+ 
+@@ -111,6 +142,7 @@
+     public FlatHash(FlatHash other)
+     {
+         this.flatHashStrategy = other.flatHashStrategy;
++        if(mode!=0) throw new AssertionError("Copy unsupported in experiment");
+         this.checkMemoryReservation = other.checkMemoryReservation;
+         this.variableWidthData = other.variableWidthData == null ? null : new AppendOnlyVariableWidthData(other.variableWidthData);
+         this.cacheHashValue = other.cacheHashValue;
+@@ -138,6 +170,7 @@
+                 temporaryRehashRetainedSize,
+                 sizeOf(control),
+                 sizeOf(groupIdsByHash),
++                packed == null ? 0 : sizeOf(packed),
+                 sizeOf(fixedSizeRecords),
+                 variableWidthData == null ? 0 : variableWidthData.getRetainedSizeBytes());
+     }
+@@ -162,6 +195,7 @@
+     {
+         checkState(!isReleasingOutput(), "already releasing output");
+         control = null;
++        packed = null;
+         groupIdsByHash = null;
+     }
+ 
+@@ -271,6 +305,64 @@
+             rehash(0);
+         }
+         return groupId;
++    }
++
++    private int insertRaw(Block[] blocks, int position, long hash, int key)
++    {
++        checkState(!isReleasingOutput(), "already releasing output");
++        byte hashPrefix = (byte) (hash & 0x7F | 0x80);
++        int bucket = bucket((int) (hash >> 7));
++
++        int step = 1;
++        long repeated = repeat(hashPrefix);
++
++        while (true) {
++            final long controlVector = (long) LONG_HANDLE.get(control, bucket);
++
++            long bits=match(controlVector,repeated);
++            while(bits!=0) {
++                int index=bucket(bucket+(Long.numberOfTrailingZeros(bits) >>> 3));
++                int id=groupIdsByHash[index];
++                if (rawKey(id)==key) return id;
++                bits &= bits-1;
++            }
++            int emptyIndex = findEmptyInVector(controlVector, bucket);
++            if (emptyIndex >= 0) {
++                return addNewGroup(emptyIndex,blocks,position,hash);
++            }
++
++            bucket = bucket(bucket + step);
++            step += VECTOR_LENGTH;
++        }
++    }
++
++    private int insertPacked(Block[] blocks, int position, long hash, int key)
++    {
++        checkState(!isReleasingOutput(), "already releasing output");
++        byte hashPrefix = (byte) (hash & 0x7F | 0x80);
++        int bucket = bucket((int) (hash >> 7));
++
++        int step = 1;
++        long repeated = repeat(hashPrefix);
++
++        while (true) {
++            final long controlVector = (long) LONG_HANDLE.get(control, bucket);
++
++            long bits=match(controlVector,repeated);
++            while(bits!=0) {
++                int index=bucket(bucket+(Long.numberOfTrailingZeros(bits) >>> 3));
++                long pair=packed[index];
++                if ((int)(pair>>32)==key) return (int)pair;
++                bits &= bits-1;
++            }
++            int emptyIndex = findEmptyInVector(controlVector, bucket);
++            if (emptyIndex >= 0) {
++                return addNewGroup(emptyIndex,blocks,position,hash);
++            }
++
++            bucket = bucket(bucket + step);
++            step += VECTOR_LENGTH;
++        }
+     }
+ 
+     private int getIndex(Block[] blocks, int position, long hash)
+@@ -362,6 +454,7 @@
+                 fixedRecordOffset + fixedValueOffset,
+                 variableWidthChunk,
+                 variableWidthChunkOffset);
++        if (mode==4) packed[index]=pair(groupId);
+ 
+         return groupId;
+     }
+@@ -407,6 +500,7 @@
+         fixedSizeRecords = Arrays.copyOf(fixedSizeRecords, recordGroupsRequiredForCapacity(capacity));
+ 
+         // Construct the new hash table
++        if(mode==4) packed=new long[capacity];
+         control = new byte[capacity + VECTOR_LENGTH];
+         groupIdsByHash = new int[capacity];
+         Arrays.fill(groupIdsByHash, -1);
+@@ -429,6 +523,7 @@
+                         throw new IllegalStateException("groupId mapping already exists at index");
+                     }
+                     groupIdsByHash[emptyIndex] = groupId;
++                    if (mode==4) packed[emptyIndex]=pair(groupId);
+                     break;
+                 }
+                 bucket = bucket(bucket + step);

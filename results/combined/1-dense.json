@@ -1,0 +1,22 @@
+{
+  "version": "484",
+  "task_concurrency": "4",
+  "mode": "dense",
+  "sample_gaps_us": [
+    3397,
+    363,
+    2764,
+    98,
+    2070,
+    79,
+    2119,
+    62,
+    2078,
+    2103
+  ],
+  "cases": [
+    "sum",
+    "group",
+    "cast"
+  ]
+}
