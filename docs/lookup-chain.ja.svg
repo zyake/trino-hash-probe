@@ -1,0 +1,28 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 307" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">フィンガープリントが一致しても、キー全体の確認が必要</title><desc id="desc">スロットからグループ ID を取得し、キーを含むブロックとその中の位置を求めます。</desc>
+<rect x="0" y="0" width="960" height="307" rx="12" fill="#f6f8fb"/>
+<text x="26" y="38" font-size="23" fill="#142e45" font-weight="700" text-anchor="start">フィンガープリントが一致しても、キー全体の確認が必要</text>
+<text x="26" y="68" font-size="17" fill="#415a70" font-weight="400" text-anchor="start">顧客 ID 42 が見つかる例。矢印は、次の値の位置を求めるために必要な情報の流れを示します。</text>
+<rect x="25" y="95" width="205" height="116" rx="8" fill="#e5edff"/>
+<text x="127.5" y="123" font-size="17" fill="#415a70" font-weight="500" text-anchor="middle">制御バイト</text>
+<text x="127.5" y="162" font-size="24" fill="#284f98" font-weight="700" text-anchor="middle">スロット s</text>
+<text x="127.5" y="191" font-size="15" fill="#142e45" font-weight="400" text-anchor="middle">フィンガープリント一致</text>
+<path d="M235 153 H254 m-6 -5 l6 5 -6 5" stroke="#415a70" fill="none" stroke-width="2"/>
+<rect x="260" y="95" width="205" height="116" rx="8" fill="#e5edff"/>
+<text x="362.5" y="123" font-size="17" fill="#415a70" font-weight="500" text-anchor="middle">グループ ID の取得</text>
+<text x="362.5" y="162" font-size="24" fill="#284f98" font-weight="700" text-anchor="middle">ID 2,051</text>
+<text x="362.5" y="191" font-size="15" fill="#142e45" font-weight="400" text-anchor="middle">groupIdsByHash[s]</text>
+<path d="M470 153 H489 m-6 -5 l6 5 -6 5" stroke="#415a70" fill="none" stroke-width="2"/>
+<rect x="495" y="95" width="205" height="116" rx="8" fill="#e5edff"/>
+<text x="597.5" y="123" font-size="17" fill="#415a70" font-weight="500" text-anchor="middle">レコードの格納先</text>
+<text x="597.5" y="162" font-size="24" fill="#284f98" font-weight="700" text-anchor="middle">ブロック 2</text>
+<text x="597.5" y="191" font-size="15" fill="#142e45" font-weight="400" text-anchor="middle">2,051 ÷ 1,024 の整数部</text>
+<path d="M705 153 H724 m-6 -5 l6 5 -6 5" stroke="#415a70" fill="none" stroke-width="2"/>
+<rect x="730" y="95" width="205" height="116" rx="8" fill="#dcf3ec"/>
+<text x="832.5" y="123" font-size="17" fill="#415a70" font-weight="500" text-anchor="middle">格納済みのキー</text>
+<text x="832.5" y="162" font-size="24" fill="#006b60" font-weight="700" text-anchor="middle">42 = 42</text>
+<text x="832.5" y="191" font-size="15" fill="#142e45" font-weight="400" text-anchor="middle">オフセット 15 バイト</text>
+<text x="26" y="252" font-size="17" fill="#142e45" font-weight="650" text-anchor="start">GROUP BY クエリ 1 回の実測値</text>
+<text x="26" y="283" font-size="18" fill="#006b60" font-weight="650" text-anchor="start">既存グループに 11,696,480 回ヒット</text>
+<text x="390" y="283" font-size="18" fill="#006b60" font-weight="650" text-anchor="start">ヒットの 99.44% が最初の 8 スロットで完了</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 393" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">検索順を変えると、速いレコード配置が逆転する</title><desc id="desc">キー順の検索ではキー順の配置が、シャッフルした順の検索ではそれに合わせた配置が有利です。</desc>
+<rect x="0" y="0" width="960" height="393" rx="12" fill="#f6f8fb"/>
+<text x="26" y="38" font-size="23" fill="#142e45" font-weight="700" text-anchor="start">検索順を変えると、速いレコード配置が逆転する</text>
+<text x="26" y="68" font-size="16" fill="#415a70" font-weight="400" text-anchor="start">各スロットのキーを固定し、検索がヒットしたときの所要時間を比較。値が小さいほど高速です。</text>
+<text x="26" y="109" font-size="16" fill="#415a70" font-weight="600" text-anchor="start">キー数</text>
+<text x="158" y="109" font-size="16" fill="#415a70" font-weight="600" text-anchor="start">検索順</text>
+<text x="350" y="109" font-size="16" fill="#415a70" font-weight="600" text-anchor="start">キー順に配置</text>
+<text x="588" y="109" font-size="16" fill="#415a70" font-weight="600" text-anchor="start">シャッフル順に配置</text>
+<text x="852" y="109" font-size="16" fill="#415a70" font-weight="600" text-anchor="start">短縮率</text>
+<text x="26" y="152" font-size="18" fill="#142e45" font-weight="600" text-anchor="start">10 万</text>
+<text x="158" y="152" font-size="18" fill="#142e45" font-weight="400" text-anchor="start">キー順</text>
+<rect x="344" y="121" width="222" height="46" rx="8" fill="#dcf3ec"/>
+<text x="455" y="151" font-size="20" fill="#006b60" font-weight="700" text-anchor="middle">11.20 ns</text>
+<rect x="583" y="121" width="222" height="46" rx="8" fill="#e8edf3"/>
+<text x="694" y="151" font-size="20" fill="#415a70" font-weight="400" text-anchor="middle">12.98 ns</text>
+<text x="852" y="152" font-size="18" fill="#006b60" font-weight="650" text-anchor="start">13.7%</text>
+<text x="26" y="207" font-size="18" fill="#142e45" font-weight="600" text-anchor="start">10 万</text>
+<text x="158" y="207" font-size="18" fill="#142e45" font-weight="400" text-anchor="start">シャッフル順</text>
+<rect x="344" y="176" width="222" height="46" rx="8" fill="#e8edf3"/>
+<text x="455" y="206" font-size="20" fill="#415a70" font-weight="400" text-anchor="middle">12.69 ns</text>
+<rect x="583" y="176" width="222" height="46" rx="8" fill="#dcf3ec"/>
+<text x="694" y="206" font-size="20" fill="#006b60" font-weight="700" text-anchor="middle">10.98 ns</text>
+<text x="852" y="207" font-size="18" fill="#006b60" font-weight="650" text-anchor="start">13.5%</text>
+<text x="26" y="262" font-size="18" fill="#142e45" font-weight="600" text-anchor="start">80 万</text>
+<text x="158" y="262" font-size="18" fill="#142e45" font-weight="400" text-anchor="start">キー順</text>
+<rect x="344" y="231" width="222" height="46" rx="8" fill="#dcf3ec"/>
+<text x="455" y="261" font-size="20" fill="#006b60" font-weight="700" text-anchor="middle">17.48 ns</text>
+<rect x="583" y="231" width="222" height="46" rx="8" fill="#e8edf3"/>
+<text x="694" y="261" font-size="20" fill="#415a70" font-weight="400" text-anchor="middle">22.96 ns</text>
+<text x="852" y="262" font-size="18" fill="#006b60" font-weight="650" text-anchor="start">23.9%</text>
+<text x="26" y="317" font-size="18" fill="#142e45" font-weight="600" text-anchor="start">80 万</text>
+<text x="158" y="317" font-size="18" fill="#142e45" font-weight="400" text-anchor="start">シャッフル順</text>
+<rect x="344" y="286" width="222" height="46" rx="8" fill="#e8edf3"/>
+<text x="455" y="316" font-size="20" fill="#415a70" font-weight="400" text-anchor="middle">21.70 ns</text>
+<rect x="583" y="286" width="222" height="46" rx="8" fill="#dcf3ec"/>
+<text x="694" y="316" font-size="20" fill="#006b60" font-weight="700" text-anchor="middle">16.78 ns</text>
+<text x="852" y="317" font-size="18" fill="#006b60" font-weight="650" text-anchor="start">22.7%</text>
+<text x="26" y="372" font-size="16" fill="#415a70" font-weight="400" text-anchor="start">各行で速い方を太字で示しています。短縮率は遅い方の時間を基準に計算しました。</text>
+</svg>

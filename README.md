@@ -1,6 +1,6 @@
 # Trino 484 aggregation performance
 
-**[Why GROUP BY lookups cost so much in Trino 484](ROOT_CAUSES.md)**
+**[Why GROUP BY lookups cost so much in Trino 484](ROOT_CAUSES.md)** · [日本語版](ROOT_CAUSES.ja.md)
 
 In the dispersed-key trace, 99.44% of successful lookups finished in the first eight slots. Why were they still expensive? Follow a single key through [#1 dependent memory accesses](ROOT_CAUSES.md#1-dependent-memory-accesses), see how record order changes [#2 cache locality](ROOT_CAUSES.md#2-poor-cache-locality), and compare the alternatives to [#3 generic key representation](ROOT_CAUSES.md#3-generic-key-representation).
 
