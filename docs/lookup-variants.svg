@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">What a specialized INTEGER lookup removes</title><desc id="desc">Raw replaces generic comparison. Packed also removes the record read. Dense skips hashing.</desc>
+<rect x="0" y="0" width="960" height="440" rx="12" fill="#f6f8fb"/>
+<text x="26" y="38" font-size="23" fill="#142e45" font-weight="700" text-anchor="start">What a specialized INTEGER lookup removes</text>
+<text x="26" y="68" font-size="16" fill="#415a70" font-weight="400" text-anchor="start">Existing group, one non-null INTEGER key. The SUM input path stays the same in every variant.</text>
+<text x="26" y="107" font-size="16" fill="#415a70" font-weight="600" text-anchor="start">Variant</text>
+<text x="180" y="107" font-size="16" fill="#415a70" font-weight="600" text-anchor="start">Lookup after choosing a candidate</text>
+<text x="930" y="107" font-size="16" fill="#415a70" font-weight="600" text-anchor="end">Median time saved</text>
+<text x="26" y="153" font-size="17" fill="#142e45" font-weight="650" text-anchor="start">Stock logic</text>
+<rect x="180" y="123" width="119" height="46" rx="8" fill="#e5edff"/>
+<text x="239.5" y="152" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Group ID</text>
+<path d="M305 146 H327 m-6 -5 l6 5 -6 5" stroke="#415a70" fill="none" stroke-width="2"/>
+<rect x="333" y="123" width="111" height="46" rx="8" fill="#e5edff"/>
+<text x="388.5" y="152" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Record</text>
+<path d="M450 146 H472 m-6 -5 l6 5 -6 5" stroke="#415a70" fill="none" stroke-width="2"/>
+<rect x="478" y="123" width="218" height="46" rx="8" fill="#e5edff"/>
+<text x="587.0" y="152" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Generated equality</text>
+<text x="930" y="153" font-size="19" fill="#415a70" font-weight="650" text-anchor="end">Reference</text>
+<text x="26" y="215" font-size="17" fill="#142e45" font-weight="650" text-anchor="start">Raw integer</text>
+<rect x="180" y="185" width="119" height="46" rx="8" fill="#dcf3ec"/>
+<text x="239.5" y="214" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Group ID</text>
+<path d="M305 208 H327 m-6 -5 l6 5 -6 5" stroke="#415a70" fill="none" stroke-width="2"/>
+<rect x="333" y="185" width="111" height="46" rx="8" fill="#dcf3ec"/>
+<text x="388.5" y="214" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Record</text>
+<path d="M450 208 H472 m-6 -5 l6 5 -6 5" stroke="#415a70" fill="none" stroke-width="2"/>
+<rect x="478" y="185" width="218" height="46" rx="8" fill="#dcf3ec"/>
+<text x="587.0" y="214" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Integer equality</text>
+<text x="930" y="215" font-size="19" fill="#006b60" font-weight="650" text-anchor="end">5.8%</text>
+<text x="26" y="277" font-size="17" fill="#142e45" font-weight="650" text-anchor="start">Packed</text>
+<rect x="180" y="247" width="264" height="46" rx="8" fill="#dcf3ec"/>
+<text x="312.0" y="276" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Key and group ID in one slot</text>
+<path d="M450 270 H472 m-6 -5 l6 5 -6 5" stroke="#415a70" fill="none" stroke-width="2"/>
+<rect x="478" y="247" width="218" height="46" rx="8" fill="#dcf3ec"/>
+<text x="587.0" y="276" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Integer equality</text>
+<text x="930" y="277" font-size="19" fill="#006b60" font-weight="650" text-anchor="end">12.7%</text>
+<text x="26" y="339" font-size="17" fill="#142e45" font-weight="650" text-anchor="start">Dense</text>
+<rect x="180" y="309" width="516" height="46" rx="8" fill="#fff0df"/>
+<text x="438.0" y="338" font-size="16" fill="#142e45" font-weight="500" text-anchor="middle">Key indexes the ID array directly</text>
+<text x="930" y="339" font-size="19" fill="#9e480d" font-weight="650" text-anchor="end">33.2%</text>
+<text x="26" y="394" font-size="16" fill="#415a70" font-weight="400" text-anchor="start">Median paired change in full-query time against stock logic within the same modified JVMs.</text>
+<text x="26" y="419" font-size="16" fill="#9e480d" font-weight="400" text-anchor="start">The dense variant skips candidate selection. It requires the known key range 0–99,999.</text>
+</svg>

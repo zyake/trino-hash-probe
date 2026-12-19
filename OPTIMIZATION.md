@@ -43,6 +43,8 @@ Restricting the analysis to the final ten timed rounds kept the same grouped ran
 
 ## Why random lookups cost time
 
+For a step-by-step example, the controlled locality test and the incremental effect of packing alone, see [the three root causes of expensive group lookup](ROOT_CAUSES.md).
+
 A [diagnostic build](benchmark/integer/lookup/generate.py) counted calls separately from the timing tests. On the dispersed layout, 16 partial tables produced 1,599,025 intermediate rows for four final tables. Both stages looked up group IDs.
 
 ```text

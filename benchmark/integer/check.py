@@ -59,6 +59,7 @@ if __name__ == "__main__":
             if hashlib.sha256((work / name).read_bytes()).hexdigest() != expected:
                 raise ValueError(f"Source fingerprint mismatch for {name}")
     check_controls()
+    subprocess.run([sys.executable, root / "docs/root_causes.py", "--check"], check=True)
     chart = subprocess.check_output([sys.executable, root / "docs/integer_plot.py"])
     if chart != (root / "docs/integer.svg").read_bytes():
         raise ValueError("Unexpected INTEGER latency chart")

@@ -1,5 +1,9 @@
 # Trino 484 aggregation performance
 
+**[Why GROUP BY lookups cost so much in Trino 484](ROOT_CAUSES.md)**
+
+In the dispersed-key trace, 99.44% of successful lookups finished in the first eight slots. Why were they still expensive? Follow a single key through [#1 dependent memory accesses](ROOT_CAUSES.md#1-dependent-memory-accesses), see how record order changes [#2 cache locality](ROOT_CAUSES.md#2-poor-cache-locality), and compare the alternatives to [#3 generic key representation](ROOT_CAUSES.md#3-generic-key-representation).
+
 **[Random integer keys, direct SUM and the DuckDB comparison](OPTIMIZATION.md)**
 
 On 11.8 million rows with 100,000 dispersed customer IDs, packed keys plus direct INTEGER SUM reduced median grouped latency from **300.8 to 202.4 ms**. DuckDB took **136.5 ms**. The packed prototype beat stock Trino in all three runs. A dense array won one run against packed keys and required a known key range.
